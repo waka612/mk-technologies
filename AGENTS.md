@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Homepage sections live in `src/components/site/`, one component per section, composed in `src/routes/index.tsx` — keeps each section editable on its own.
+- All site copy, nav links, services, work and contact details live in `src/lib/site-content.ts`; components never hard-code content — one place to edit text and swap placeholders.
+- The theme is dark-only; colors, glass, glow and motion are tokens/utilities in `src/styles.css`, and all animation sits inside `prefers-reduced-motion: no-preference`.
+- The site is front-end only: no backend, database or third-party form service unless the user asks.
