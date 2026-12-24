@@ -1,0 +1,66 @@
+/* MK Technologies motion polish — lightweight CSS only. */
+@keyframes aurora-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, -4%, 0) scale(1.08); }
+}
+@keyframes particle-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: .22; }
+  50% { transform: translate3d(12px, -24px, 0); opacity: .8; }
+}
+@keyframes sheen-pass {
+  0% { transform: translateX(-130%) skewX(-18deg); }
+  55%, 100% { transform: translateX(240%) skewX(-18deg); }
+}
+.hero-aurora {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(54px);
+  background: radial-gradient(circle, oklch(0.7 0.17 256 / 34%), oklch(0.7 0.17 256 / 0%) 70%);
+  animation: aurora-drift 16s ease-in-out infinite;
+  will-change: transform;
+}
+.hero-aurora-alt {
+  background: radial-gradient(circle, oklch(0.82 0.12 235 / 22%), transparent 70%);
+  animation-duration: 21s;
+  animation-direction: reverse;
+}
+.ambient-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: oklch(0.86 0.12 245 / 85%);
+  box-shadow: 0 0 12px 2px oklch(0.7 0.17 256 / 45%);
+  pointer-events: none;
+  animation: particle-drift 7s ease-in-out infinite;
+}
+.glass-interactive {
+  transform: translateZ(0);
+  transition: transform 500ms cubic-bezier(.2,.75,.2,1), border-color 500ms ease, box-shadow 500ms ease;
+}
+.glass-interactive::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 25%, oklch(1 0 0 / 9%) 48%, transparent 68%);
+  transform: translateX(-130%) skewX(-18deg);
+  opacity: 0;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .glass-interactive:hover {
+    transform: translateY(-7px);
+    border-color: oklch(0.8 0.13 248 / 55%);
+    box-shadow: 0 22px 55px -28px oklch(0.7 0.17 256 / 55%), inset 0 1px 0 oklch(1 0 0 / 18%);
+  }
+  .glass-interactive:hover::after {
+    opacity: 1;
+    animation: sheen-pass 1.1s ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-aurora, .ambient-particle { animation: none !important; }
+  .glass-interactive { transition: none !important; }
+}
