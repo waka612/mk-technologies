@@ -22,7 +22,7 @@ export function Services() {
             <li
               key={service.title}
               className={cn(
-                "reveal glass group relative overflow-hidden rounded-3xl p-6 transition-colors duration-500 hover:border-primary/50 sm:p-8",
+                "reveal glass glass-interactive group relative overflow-hidden rounded-3xl p-6 transition-colors duration-500 hover:border-primary/50 sm:p-8",
                 index < 2 ? "lg:col-span-3" : "lg:col-span-2",
                 index === 4 && "sm:col-span-2",
               )}
