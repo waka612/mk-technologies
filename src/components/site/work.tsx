@@ -8,7 +8,7 @@ import { Section } from "./section";
 export function Work() {
   return (
     <Section id="work" eyebrow="Selected Work" title="Real work, described as it happened.">
-      <article className="reveal glass overflow-hidden rounded-[2rem]">
+      <article className="reveal glass glass-interactive overflow-hidden rounded-[2rem]">
         <div className="grid lg:grid-cols-2">
           <div className="relative flex min-h-64 items-end overflow-hidden border-b border-border p-6 sm:p-10 lg:min-h-full lg:border-r lg:border-b-0">
             <div aria-hidden className="work-backdrop absolute inset-0" />
