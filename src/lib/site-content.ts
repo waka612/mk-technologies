@@ -4,7 +4,10 @@
  */
 
 export const brand = {
-  name: "MK TECH",
+  name: "MK Technologies",
+  /** The wordmark is drawn in two tones: `mark` in white, `markRest` in blue. */
+  mark: "MK",
+  markRest: "Technologies",
   eyebrow: "DESIGN. DEVELOP. DELIVER.",
   headline: "We Build Digital Experiences That Move Businesses Forward.",
   intro:
@@ -65,26 +68,30 @@ export const selectedWork = {
 
 export const about = {
   headline: ["Two Minds.", "One Vision.", "Limitless Possibilities."],
-  body: "MK TECH was founded by Mohammed Waka and Kutub Godar. We design and build websites together, from the first idea to the finished site.",
+  body: "MK Technologies was founded by Mohammed Waka and Kutub Godar. We design and build websites together, from the first idea to the finished site.",
   founders: [
     { name: "Mohammed Waka", role: "Co-founder" },
     { name: "Kutub Godar", role: "Co-founder" },
   ],
 } as const;
 
-/** Real contact details supplied by MK TECH. Edit here to change them everywhere. */
+/** Real contact details supplied by MK Technologies. Edit here to change them everywhere. */
 export const contact = {
   email: "mktech162@gmail.com",
   emailHref: "mailto:mktech162@gmail.com",
   phoneDisplay: "+91 70415 81169",
   phoneHref: "tel:+917041581169",
   whatsappHref: "https://wa.me/917041581169",
+  location: "Bharuch, Gujarat, India",
 } as const;
 
-export const contactDetails = [
+type ContactDetail = { label: string; value: string; href?: string; external?: boolean };
+
+export const contactDetails: readonly ContactDetail[] = [
   { label: "Email", value: contact.email, href: contact.emailHref, external: false },
   { label: "WhatsApp", value: contact.phoneDisplay, href: contact.whatsappHref, external: true },
   { label: "Phone", value: contact.phoneDisplay, href: contact.phoneHref, external: false },
-] as const;
+  { label: "Location", value: contact.location },
+];
 
 export const projectTypes = [...services.map((s) => s.title), "Something else"];

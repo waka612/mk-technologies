@@ -80,7 +80,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* MK TECH is dark-only: the same cinematic palette serves :root and .dark. */
+/* MK Technologies is dark-only: the same cinematic palette serves :root and .dark. */
 :root,
 .dark {
   color-scheme: dark;
