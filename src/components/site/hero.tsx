@@ -4,15 +4,22 @@ import { brand } from "@/lib/site-content";
 
 import { Cta } from "./cta";
 import { GlassVisual } from "./glass-visual";
+import "./animations.css";
 
 export function Hero() {
   return (
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden px-4 pt-32 pb-20 sm:px-6 sm:pt-40 sm:pb-28"
+      className="relative isolate overflow-hidden px-4 pt-32 pb-20 sm:px-6 sm:pt-40 sm:pb-28"
     >
       <div aria-hidden className="hero-backdrop absolute inset-0 -z-10" />
+      <div aria-hidden className="hero-aurora -top-24 right-[-8%] h-[34rem] w-[34rem] -z-10" />
+      <div aria-hidden className="hero-aurora hero-aurora-alt top-[28%] left-[-18%] h-[28rem] w-[28rem] -z-10" />
+      <span aria-hidden className="ambient-particle left-[12%] top-[26%]" />
+      <span aria-hidden className="ambient-particle left-[48%] top-[18%] [animation-delay:1.8s]" />
+      <span aria-hidden className="ambient-particle right-[14%] top-[42%] [animation-delay:3.2s]" />
+      <span aria-hidden className="ambient-particle right-[38%] bottom-[18%] [animation-delay:2.4s]" />
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10">
         <div className="min-w-0">
           <p className="eyebrow rise">{brand.eyebrow}</p>
