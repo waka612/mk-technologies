@@ -1,5 +1,5 @@
-import { Check, Copy, Info } from "lucide-react";
-import { type FormEvent, useId, useRef, useState } from "react";
+import { Info, Mail, MessageCircle } from "lucide-react";
+import { type FormEvent, useId, useState } from "react";
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,12 +11,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { contactDetails, projectTypes } from "@/lib/site-content";
+import { contact, contactDetails, projectTypes } from "@/lib/site-content";
 
-import { ctaVariants } from "./cta";
+import { Cta, ctaVariants } from "./cta";
 import { Section } from "./section";
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
+type Channel = "whatsapp" | "email";
 
 const fieldClass =
   "h-12 rounded-xl border-input bg-background/40 text-base text-foreground placeholder:text-muted-foreground/70";
@@ -28,42 +29,41 @@ export function Contact() {
   const [projectType, setProjectType] = useState("");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<Errors>({});
-  const [draft, setDraft] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
-  const draftRef = useRef<HTMLTextAreaElement>(null);
+  const [ready, setReady] = useState<{ channel: Channel; href: string } | null>(null);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const submitter = (event.nativeEvent as SubmitEvent).submitter;
+    const channel: Channel =
+      submitter instanceof HTMLButtonElement && submitter.value === "email" ? "email" : "whatsapp";
+
     const next: Errors = {};
     if (!name.trim()) next.name = "Please enter your name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
       next.email = "Please enter a valid email address.";
     if (!message.trim()) next.message = "Please tell us a little about your project.";
     setErrors(next);
-    setCopied(false);
     if (Object.keys(next).length > 0) {
-      setDraft(null);
+      setReady(null);
       return;
     }
-    setDraft(
-      [
-        `Name: ${name.trim()}`,
-        `Email: ${email.trim()}`,
-        `Project type: ${projectType || "Not specified"}`,
-        "",
-        message.trim(),
-      ].join("\n"),
-    );
-  };
 
-  const copyDraft = async () => {
-    if (!draft) return;
-    try {
-      await navigator.clipboard.writeText(draft);
-      setCopied(true);
-    } catch {
-      draftRef.current?.select();
-    }
+    const text = [
+      `Name: ${name.trim()}`,
+      ...(email.trim() ? [`Email: ${email.trim()}`] : []),
+      `Project type: ${projectType || "Not specified"}`,
+      "",
+      message.trim(),
+    ].join("\n");
+
+    const href =
+      channel === "whatsapp"
+        ? `${contact.whatsappHref}?text=${encodeURIComponent(text)}`
+        : `${contact.emailHref}?subject=${encodeURIComponent("New project enquiry")}&body=${encodeURIComponent(text)}`;
+
+    setReady({ channel, href });
+    if (channel === "whatsapp") window.open(href, "_blank", "noopener,noreferrer");
+    else window.location.href = href;
   };
 
   return (
@@ -79,25 +79,31 @@ export function Contact() {
           <dl className="mt-6 space-y-5">
             {contactDetails.map((detail) => (
               <div key={detail.label}>
-                <dt className="flex flex-wrap items-center gap-2 font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
+                <dt className="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
                   {detail.label}
-                  {detail.isPlaceholder ? (
-                    <span className="rounded-full border border-primary/50 px-2 py-0.5 text-[0.65rem] tracking-[0.15em] text-primary-glow">
-                      Placeholder
-                    </span>
-                  ) : null}
                 </dt>
-                <dd className="mt-2 text-base text-foreground">{detail.value}</dd>
+                <dd className="mt-2 text-base break-words text-foreground">
+                  <a
+                    href={detail.href}
+                    {...(detail.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="underline decoration-primary/50 underline-offset-4 transition-colors hover:text-primary-glow"
+                  >
+                    {detail.value}
+                  </a>
+                </dd>
               </div>
             ))}
           </dl>
-          <p className="mt-8 flex gap-3 rounded-2xl border border-border bg-accent/60 p-4 text-sm leading-relaxed text-muted-foreground">
-            <Info className="mt-0.5 size-4 shrink-0 text-primary-glow" aria-hidden />
-            <span>
-              These contact details are placeholders. The real business email and WhatsApp number
-              will appear here once they are supplied.
-            </span>
-          </p>
+          <div className="mt-8 flex flex-col gap-3">
+            <Cta href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="size-4" aria-hidden />
+              Chat on WhatsApp
+            </Cta>
+            <Cta href={contact.emailHref} variant="glass">
+              <Mail className="size-4" aria-hidden />
+              Email us
+            </Cta>
+          </div>
         </aside>
 
         <div className="reveal glass rounded-3xl p-6 sm:p-8">
@@ -122,7 +128,7 @@ export function Contact() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor={`${id}-email`}>Email</Label>
+              <Label htmlFor={`${id}-email`}>Email (optional)</Label>
               <Input
                 id={`${id}-email`}
                 name="email"
@@ -176,47 +182,54 @@ export function Contact() {
               ) : null}
             </div>
 
-            <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-sm text-muted-foreground">
-                This form does not send messages yet — it prepares your enquiry to copy.
+            <div className="flex flex-col gap-4 sm:col-span-2">
+              <p className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
+                <Info className="mt-0.5 size-4 shrink-0 text-primary-glow" aria-hidden />
+                <span>
+                  This form doesn't send anything on its own. It opens WhatsApp or your email app
+                  with your enquiry filled in, and you press send there.
+                </span>
               </p>
-              <button type="submit" className={ctaVariants({ className: "shrink-0" })}>
-                Prepare enquiry
-              </button>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <button type="submit" name="channel" value="whatsapp" className={ctaVariants()}>
+                  <MessageCircle className="size-4" aria-hidden />
+                  Continue on WhatsApp
+                </button>
+                <button
+                  type="submit"
+                  name="channel"
+                  value="email"
+                  className={ctaVariants({ variant: "glass" })}
+                >
+                  <Mail className="size-4" aria-hidden />
+                  Continue by email
+                </button>
+              </div>
             </div>
           </form>
 
           <div role="status" aria-live="polite" className="mt-6 empty:mt-0">
-            {draft ? (
+            {ready ? (
               <div className="rounded-2xl border border-primary/40 bg-accent/60 p-5">
-                <p className="font-medium text-foreground">Your enquiry has not been sent.</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  This form isn't connected to an inbox yet. Copy your enquiry below and send it to
-                  MK TECH directly once contact details are published.
+                <p className="font-medium text-foreground">
+                  Your enquiry is ready — it has not been sent yet.
                 </p>
-                <label htmlFor={`${id}-draft`} className="sr-only">
-                  Prepared enquiry
-                </label>
-                <textarea
-                  id={`${id}-draft`}
-                  ref={draftRef}
-                  readOnly
-                  value={draft}
-                  rows={6}
-                  className="mt-4 w-full resize-none rounded-xl border border-input bg-background/60 p-3 font-mono text-sm text-foreground"
-                />
-                <button
-                  type="button"
-                  onClick={copyDraft}
-                  className={ctaVariants({ variant: "glass", size: "sm", className: "mt-3" })}
-                >
-                  {copied ? (
-                    <Check className="size-4" aria-hidden />
-                  ) : (
-                    <Copy className="size-4" aria-hidden />
-                  )}
-                  {copied ? "Copied" : "Copy enquiry"}
-                </button>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  {ready.channel === "whatsapp"
+                    ? "Press send in WhatsApp to deliver it to MK TECH."
+                    : "Press send in your email app to deliver it to MK TECH."}{" "}
+                  If nothing opened,{" "}
+                  <a
+                    href={ready.href}
+                    {...(ready.channel === "whatsapp"
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className="text-foreground underline decoration-primary/50 underline-offset-4 hover:text-primary-glow"
+                  >
+                    {ready.channel === "whatsapp" ? "open WhatsApp here" : "open your email app here"}
+                  </a>
+                  .
+                </p>
               </div>
             ) : null}
           </div>

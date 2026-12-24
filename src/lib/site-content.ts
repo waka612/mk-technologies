@@ -72,13 +72,19 @@ export const about = {
   ],
 } as const;
 
-/**
- * PLACEHOLDERS — replace `value` with the real details and set `isPlaceholder`
- * to false once the business email and WhatsApp number are available.
- */
+/** Real contact details supplied by MK TECH. Edit here to change them everywhere. */
+export const contact = {
+  email: "mktech162@gmail.com",
+  emailHref: "mailto:mktech162@gmail.com",
+  phoneDisplay: "+91 70415 81169",
+  phoneHref: "tel:+917041581169",
+  whatsappHref: "https://wa.me/917041581169",
+} as const;
+
 export const contactDetails = [
-  { label: "Email", value: "Business email to be added", isPlaceholder: true },
-  { label: "WhatsApp", value: "WhatsApp number to be added", isPlaceholder: true },
+  { label: "Email", value: contact.email, href: contact.emailHref, external: false },
+  { label: "WhatsApp", value: contact.phoneDisplay, href: contact.whatsappHref, external: true },
+  { label: "Phone", value: contact.phoneDisplay, href: contact.phoneHref, external: false },
 ] as const;
 
 export const projectTypes = [...services.map((s) => s.title), "Something else"];
