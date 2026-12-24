@@ -64,3 +64,26 @@
   .hero-aurora, .ambient-particle { animation: none !important; }
   .glass-interactive { transition: none !important; }
 }
+
+
+.cta-motion {
+  isolation: isolate;
+  overflow: hidden;
+}
+.cta-motion::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -45%;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, oklch(1 0 0 / 30%), transparent);
+  transform: translateX(-180%) skewX(-18deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cta-motion:hover {
+    box-shadow: 0 0 0 1px oklch(0.8 0.13 248 / 28%), 0 10px 32px -12px oklch(0.7 0.17 256 / 70%);
+  }
+  .cta-motion:hover::after {
+    animation: sheen-pass .85s ease-out;
+  }
+}
