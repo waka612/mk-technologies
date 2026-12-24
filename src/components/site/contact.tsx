@@ -11,7 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { brand, contact, contactDetails, projectTypes } from "@/lib/site-content";
+import { contact, contactDetails, projectTypes } from "@/lib/site-content";
 
 import { Cta, ctaVariants } from "./cta";
 import { Section } from "./section";
@@ -83,17 +83,13 @@ export function Contact() {
                   {detail.label}
                 </dt>
                 <dd className="mt-2 text-base break-words text-foreground">
-                  {detail.href ? (
-                    <a
-                      href={detail.href}
-                      {...(detail.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="underline decoration-primary/50 underline-offset-4 transition-colors hover:text-primary-glow"
-                    >
-                      {detail.value}
-                    </a>
-                  ) : (
-                    detail.value
-                  )}
+                  <a
+                    href={detail.href}
+                    {...(detail.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="underline decoration-primary/50 underline-offset-4 transition-colors hover:text-primary-glow"
+                  >
+                    {detail.value}
+                  </a>
                 </dd>
               </div>
             ))}
@@ -220,8 +216,8 @@ export function Contact() {
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   {ready.channel === "whatsapp"
-                    ? `Press send in WhatsApp to deliver it to ${brand.name}.`
-                    : `Press send in your email app to deliver it to ${brand.name}.`}{" "}
+                    ? "Press send in WhatsApp to deliver it to MK TECH."
+                    : "Press send in your email app to deliver it to MK TECH."}{" "}
                   If nothing opened,{" "}
                   <a
                     href={ready.href}

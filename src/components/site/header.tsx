@@ -33,11 +33,10 @@ export function Header() {
         <div className="glass flex items-center justify-between gap-4 rounded-2xl py-2.5 pr-2.5 pl-5">
           <a
             href="#home"
-            className="font-display text-base font-semibold tracking-[0.12em] whitespace-nowrap text-foreground"
+            className="font-display text-base font-semibold tracking-[0.22em] text-foreground"
             aria-label={`${brand.name} — home`}
           >
-            {brand.mark}
-            <span className="text-primary-glow"> {brand.markRest}</span>
+            MK<span className="text-primary-glow"> TECH</span>
           </a>
 
           <nav aria-label="Main" className="hidden lg:block">

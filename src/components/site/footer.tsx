@@ -9,9 +9,8 @@ export function Footer() {
           {brand.footerLine}
         </p>
         <div className="mt-14 flex flex-col gap-8 border-t border-border pt-8 md:flex-row md:items-start md:justify-between">
-          <a href="#home" className="font-display text-sm font-semibold tracking-[0.12em] whitespace-nowrap text-foreground">
-            {brand.mark}
-            <span className="text-primary-glow"> {brand.markRest}</span>
+          <a href="#home" className="font-display text-sm font-semibold tracking-[0.22em] text-foreground">
+            MK<span className="text-primary-glow"> TECH</span>
           </a>
           <nav aria-label="Footer">
             <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
@@ -27,17 +26,13 @@ export function Footer() {
           <ul aria-label="Contact" className="flex flex-col gap-2 text-sm text-muted-foreground">
             {contactDetails.map((detail) => (
               <li key={detail.label}>
-                {detail.href ? (
-                  <a
-                    href={detail.href}
-                    {...(detail.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="transition-colors hover:text-foreground"
-                  >
-                    {detail.label === "Email" ? detail.value : `${detail.label} ${detail.value}`}
-                  </a>
-                ) : (
-                  detail.value
-                )}
+                <a
+                  href={detail.href}
+                  {...(detail.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="transition-colors hover:text-foreground"
+                >
+                  {detail.label === "Email" ? detail.value : `${detail.label} ${detail.value}`}
+                </a>
               </li>
             ))}
           </ul>
