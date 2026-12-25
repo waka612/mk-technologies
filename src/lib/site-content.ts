@@ -5,11 +5,11 @@
 
 export const brand = {
   name: "MK TECH",
-  eyebrow: "DESIGN. DEVELOP. DELIVER.",
-  headline: "We Build Digital Experiences That Move Businesses Forward.",
+  eyebrow: "WEBSITES FOR LOCAL BUSINESSES",
+  headline: "A Better Website for Your Business.",
   intro:
-    "We create modern, professional websites that help businesses establish a powerful online presence.",
-  footerLine: "BUILDING THE DIGITAL FUTURE",
+    "We build clean, modern websites that help people find your business and contact you.",
+  footerLine: "LET'S GROW YOUR BUSINESS ONLINE",
 } as const;
 
 export const navLinks = [
@@ -23,28 +23,23 @@ export const navLinks = [
 export const services = [
   {
     title: "Business Websites",
-    description:
-      "A clear, professional home for your business online — who you are, what you offer and how to reach you.",
+    description: "Show your services, business details and contact information in one place.",
   },
   {
     title: "Hotel & Restaurant Websites",
-    description:
-      "Websites for hospitality that present your rooms, menu, location and atmosphere to guests before they arrive.",
+    description: "Show your rooms, menu, photos and location to your next guests.",
   },
   {
     title: "Portfolio Websites",
-    description:
-      "A focused showcase for your work, built to let the projects speak and to make getting in touch simple.",
+    description: "Put your work online and make it easy for people to contact you.",
   },
   {
     title: "Landing Pages",
-    description:
-      "Single, purposeful pages built around one offer, one message and one clear next step.",
+    description: "A simple page that puts one service, offer or idea in the spotlight.",
   },
   {
     title: "Website Redesign",
-    description:
-      "A modern rebuild of an existing site — cleaner structure, sharper visuals and a layout that works on every screen.",
+    description: "Give your old website a fresh, modern look that works on phones too.",
   },
 ] as const;
 
@@ -53,19 +48,17 @@ export const selectedWork = {
   url: "https://hotelclassic.co.in/",
   displayUrl: "hotelclassic.co.in",
   summary:
-    "A paid hotel website project, built jointly by Mohammed Waka and Kutub Godar. Kutub handled most of the development. The goal was to establish the hotel's online presence.",
+    "We built a website for Hotel Classic to help guests find the hotel and learn more online.",
   facts: [
-    { label: "Project", value: "Hotel website" },
-    { label: "Engagement", value: "Paid client project" },
+    { label: "Website", value: "Hotel website" },
+    { label: "Project", value: "Paid client project" },
     { label: "Built by", value: "Mohammed Waka & Kutub Godar" },
-    { label: "Development", value: "Mostly handled by Kutub Godar" },
-    { label: "Goal", value: "Establish the hotel's online presence" },
   ],
 } as const;
 
 export const about = {
-  headline: ["Two Minds.", "One Vision.", "Limitless Possibilities."],
-  body: "MK TECH was founded by Mohammed Waka and Kutub Godar. We design and build websites together, from the first idea to the finished site.",
+  headline: ["Two People.", "One Goal."],
+  body: "We're Mohammed Waka and Kutub Godar. We build websites that help businesses get noticed online.",
   founders: [
     { name: "Mohammed Waka", role: "Co-founder" },
     { name: "Kutub Godar", role: "Co-founder" },
