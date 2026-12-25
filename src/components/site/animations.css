@@ -52,9 +52,9 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .glass-interactive:hover {
     transform: translateY(-7px);
-    border-color: oklch(0.8 0.13 248 / 50%);
+    border-color: oklch(1 0 0 / 62%) oklch(0.8 0.13 248 / 45%) oklch(0.8 0.13 248 / 62%) oklch(1 0 0 / 30%);
     background-color: oklch(0.7 0.17 256 / 5%);
-    box-shadow: 0 22px 55px -30px oklch(0.7 0.17 256 / 50%), inset 0 1px 0 oklch(1 0 0 / 38%), inset 0 -1px 0 oklch(0.8 0.13 248 / 28%), inset 0 0 28px oklch(0.7 0.17 256 / 7%);
+    box-shadow: inset 0 1px 1px oklch(1 0 0 / 48%), inset 0 22px 26px -20px oklch(1 0 0 / 40%), inset 0 -26px 32px -22px oklch(0.7 0.17 256 / 70%), inset 16px 0 22px -18px oklch(1 0 0 / 20%), inset -16px 0 24px -18px oklch(0.7 0.17 256 / 44%), 0 0 44px -14px oklch(0.7 0.17 256 / 55%), 0 30px 55px -32px oklch(0 0 0 / 90%);
   }
   .glass-interactive:hover::after {
     opacity: 1;
@@ -182,9 +182,10 @@
 }
 .hero-status {
   border: 1px solid oklch(0.8 0.13 248 / 25%);
-  background: linear-gradient(110deg, oklch(0.7 0.17 256 / 10%), oklch(1 0 0 / 3%));
-  box-shadow: inset 0 1px 0 oklch(1 0 0 / 24%), 0 8px 30px -20px oklch(0.7 0.17 256 / 65%);
-  backdrop-filter: blur(12px) saturate(170%);
+  border-color: var(--glass-rim-top) var(--glass-rim-right) var(--glass-rim-bottom) var(--glass-rim-left);
+  background: radial-gradient(70% 8px at 30% 0%, oklch(1 0 0 / 26%), transparent 100%) no-repeat, oklch(0.7 0.17 256 / 4%);
+  box-shadow: inset 0 -10px 14px -10px oklch(0.7 0.17 256 / 50%), 0 8px 30px -20px oklch(0.7 0.17 256 / 65%);
+  backdrop-filter: blur(3px) saturate(190%) brightness(1.15);
 }
 .hero-status-dot, .hero-visual-topline i {
   display: inline-block;
@@ -207,18 +208,22 @@
 .hero-visual-frame {
   position: relative;
   overflow: hidden;
-  border: 1px solid oklch(0.88 0.06 248 / 20%);
+  border: 1px solid;
+  border-color: var(--glass-rim-top) var(--glass-rim-right) var(--glass-rim-bottom) var(--glass-rim-left);
   border-radius: 2rem;
-  background: linear-gradient(145deg, oklch(1 0 0 / 9%), oklch(0.16 0.02 262 / 20%) 48%, oklch(0.7 0.17 256 / 9%));
-  box-shadow: inset 0 1px 0 oklch(1 0 0 / 28%), inset 0 -1px 0 oklch(0.8 0.13 248 / 16%), 0 35px 100px -55px oklch(0.7 0.17 256 / 75%);
-  backdrop-filter: blur(18px) saturate(185%);
+  background: var(--glass-fill) no-repeat, var(--glass-tint);
+  box-shadow: var(--glass-shadow), 0 35px 100px -55px oklch(0.7 0.17 256 / 75%);
+  backdrop-filter: var(--glass-backdrop);
+  text-shadow: var(--text-on-glass);
 }
 .hero-visual-frame::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -260px;
   pointer-events: none;
-  background: radial-gradient(110% 55% at 10% 0%, oklch(1 0 0 / 11%), transparent 60%), linear-gradient(120deg, transparent 40%, oklch(1 0 0 / 4%) 50%, transparent 60%);
+  background: var(--caustics) 0 0 / 520px 520px;
+  opacity: .32;
+  mix-blend-mode: screen;
 }
 .hero-visual-topline, .hero-visual-bottomline {
   position: relative;
@@ -241,13 +246,15 @@
   display: flex;
   align-items: center;
   gap: .65rem;
-  border: 1px solid oklch(0.88 0.06 248 / 24%);
+  border: 1px solid;
+  border-color: var(--glass-rim-top) var(--glass-rim-right) var(--glass-rim-bottom) var(--glass-rim-left);
   border-radius: 999px;
   padding: .65rem .9rem;
-  background: linear-gradient(180deg, oklch(1 0 0 / 10%), transparent 60%), oklch(0.16 0.02 262 / 45%);
-  color: oklch(0.82 0.07 250);
-  box-shadow: inset 0 1px 0 oklch(1 0 0 / 30%), 0 12px 35px -18px oklch(0.7 0.17 256 / 75%);
-  backdrop-filter: blur(16px) saturate(185%);
+  background: radial-gradient(70% 9px at 30% 0%, oklch(1 0 0 / 30%), transparent 100%) no-repeat, oklch(0.13 0.012 262 / 22%);
+  color: oklch(0.9 0.05 250);
+  box-shadow: inset 0 -10px 14px -10px oklch(0.7 0.17 256 / 60%), 0 12px 35px -18px oklch(0.7 0.17 256 / 75%);
+  backdrop-filter: blur(5px) saturate(190%) brightness(1.15);
+  text-shadow: var(--text-on-glass);
   font: 600 .62rem ui-monospace, monospace;
   letter-spacing: .12em;
   animation: tag-float 6s ease-in-out infinite;
@@ -270,6 +277,9 @@
   .hero-float-tag { padding: .5rem .7rem; font-size: .55rem; }
   .hero-proof { gap: .65rem 1rem; font-size: .5rem; }
   .hero-orbit { left: 50%; }
+}
+@media (hover: hover) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .hero-visual-frame::before { animation: caustic-drift 48s linear infinite; will-change: transform; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-orbit-one, .hero-orbit-two, .hero-scanline, .hero-status-dot, .hero-visual-topline i, .hero-visual-halo, .hero-float-tag { animation: none !important; }
