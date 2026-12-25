@@ -79,7 +79,6 @@ export const contact = {
   phoneDisplay: "+91 70415 81169",
   phoneHref: "tel:+917041581169",
   secondPhoneDisplay: "+91 99989 19003",
-  secondPhoneHref: "tel:+919998919003",
   whatsappHref: "https://wa.me/917041581169",
   secondWhatsappHref: "https://wa.me/919998919003",
 } as const;
@@ -89,7 +88,6 @@ export const contactDetails = [
   { label: "WhatsApp · 1", value: contact.phoneDisplay, href: contact.whatsappHref, external: true },
   { label: "WhatsApp · 2", value: contact.secondPhoneDisplay, href: contact.secondWhatsappHref, external: true },
   { label: "Call · 1", value: contact.phoneDisplay, href: contact.phoneHref, external: false },
-  { label: "Call · 2", value: contact.secondPhoneDisplay, href: contact.secondPhoneHref, external: false },
 ] as const;
 
 export const projectTypes = [...services.map((s) => s.title), "Something else"];

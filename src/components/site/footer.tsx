@@ -33,13 +33,6 @@ const contactLinks = [
     detail: "Call our primary number",
     Icon: Phone,
   },
-  {
-    label: "Call · 2",
-    value: contact.secondPhoneDisplay,
-    href: contact.secondPhoneHref,
-    detail: "Call our second number",
-    Icon: Phone,
-  },
 ];
 
 export function Footer() {

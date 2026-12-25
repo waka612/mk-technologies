@@ -17,8 +17,9 @@ export function Section({ id, eyebrow, title, description, children, className }
     <section
       id={id}
       aria-labelledby={headingId}
-      className={cn("scroll-mt-24 px-4 py-20 sm:px-6 sm:py-28", className)}
+      className={cn("relative isolate scroll-mt-24 px-4 py-20 sm:px-6 sm:py-28", className)}
     >
+      <div aria-hidden className="section-ambient pointer-events-none absolute inset-0 -z-10" />
       <div className="mx-auto max-w-6xl">
         <header className="reveal max-w-2xl">
           <p className="eyebrow">{eyebrow}</p>

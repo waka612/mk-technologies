@@ -27,7 +27,6 @@ const contactDescriptions: Record<string, string> = {
   "WhatsApp · 1": "Chat with our primary WhatsApp",
   "WhatsApp · 2": "Chat with our second WhatsApp",
   "Call · 1": "Call our primary contact number",
-  "Call · 2": "Call our second contact number",
 };
 
 function getContactIcon(label: string) {
