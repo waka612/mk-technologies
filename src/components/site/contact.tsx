@@ -23,10 +23,10 @@ const fieldClass =
   "h-12 rounded-xl border-input bg-background/40 text-base text-foreground placeholder:text-muted-foreground/70";
 
 const contactDescriptions: Record<string, string> = {
-  Email: "Best for detailed project enquiries",
-  "WhatsApp · 1": "Chat with our primary WhatsApp",
-  "WhatsApp · 2": "Chat with our second WhatsApp",
-  "Call · 1": "Call our primary contact number",
+  Email: "Send us an email",
+  "WhatsApp · 1": "Message us on WhatsApp",
+  "WhatsApp · 2": "Message us on WhatsApp",
+  "Call · 1": "Call our main number",
 };
 
 function getContactIcon(label: string) {
@@ -83,8 +83,8 @@ export function Contact() {
     <Section
       id="contact"
       eyebrow="Contact"
-      title="Start a project."
-      description="Tell us what you're building. A short note about your business and what you need is enough to begin."
+      title="Need a website?"
+      description="Tell us what your business needs. We'll take it from there."
     >
       <div className="grid gap-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <aside className="reveal glass rounded-3xl p-5 sm:p-8" aria-label="Contact details">
@@ -92,7 +92,7 @@ export function Contact() {
             <p className="eyebrow">REACH OUR TEAM</p>
             <h3 className="mt-3 font-display text-2xl font-semibold text-foreground">Let's talk.</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Choose the contact method that works best for you.
+              Pick a way to contact us.
             </p>
           </div>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
@@ -190,8 +190,7 @@ export function Contact() {
               <p className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
                 <Info className="mt-0.5 size-4 shrink-0 text-primary-glow" aria-hidden />
                 <span>
-                  This form doesn't send anything on its own. It opens WhatsApp or your email app
-                  with your enquiry filled in, and you press send there.
+                  Your message will open in WhatsApp or email. Just press send there.
                 </span>
               </p>
               <div className="flex flex-col gap-3 sm:flex-row">
