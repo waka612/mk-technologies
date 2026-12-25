@@ -1,4 +1,4 @@
-import { Info, Mail, MessageCircle } from "lucide-react";
+import { Info, Mail, MessageCircle, Phone } from "lucide-react";
 import { type FormEvent, useId, useState } from "react";
 
 import { Input } from "@/components/ui/input";
@@ -21,6 +21,18 @@ type Channel = "whatsapp" | "email";
 
 const fieldClass =
   "h-12 rounded-xl border-input bg-background/40 text-base text-foreground placeholder:text-muted-foreground/70";
+
+const contactIcons = {
+  Email: Mail,
+  WhatsApp: MessageCircle,
+  Phone,
+} as const;
+
+const contactDescriptions = {
+  Email: "Best for detailed project enquiries",
+  WhatsApp: "Quick questions and project chat",
+  Phone: "Talk directly with our team",
+} as const;
 
 export function Contact() {
   const id = useId();
@@ -74,35 +86,42 @@ export function Contact() {
       description="Tell us what you're building. A short note about your business and what you need is enough to begin."
     >
       <div className="grid gap-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-        <aside className="reveal glass rounded-3xl p-6 sm:p-8" aria-label="Contact details">
-          <h3 className="font-display text-xl font-semibold text-foreground">Direct contact</h3>
-          <dl className="mt-6 space-y-5">
-            {contactDetails.map((detail) => (
-              <div key={detail.label}>
-                <dt className="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-                  {detail.label}
-                </dt>
-                <dd className="mt-2 text-base break-words text-foreground">
+        <aside className="reveal glass rounded-3xl p-5 sm:p-8" aria-label="Contact details">
+          <div>
+            <p className="eyebrow">REACH OUR TEAM</p>
+            <h3 className="mt-3 font-display text-2xl font-semibold text-foreground">Let's talk.</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Choose the contact method that works best for you.
+            </p>
+          </div>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            {contactDetails.map((detail) => {
+              const Icon = contactIcons[detail.label as keyof typeof contactIcons];
+              return (
+                <li key={detail.label} className="min-w-0">
                   <a
                     href={detail.href}
                     {...(detail.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="underline decoration-primary/50 underline-offset-4 transition-colors hover:text-primary-glow"
+                    className="group flex min-w-0 items-center gap-3 rounded-2xl border border-border bg-background/35 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-accent/50"
                   >
-                    {detail.value}
+                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary-glow transition group-hover:shadow-glow">
+                      <Icon className="size-5" aria-hidden />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase">{detail.label}</span>
+                      <span className="mt-1 block break-all text-sm font-semibold text-foreground sm:break-words">{detail.value}</span>
+                      <span className="mt-1 block text-xs text-muted-foreground">{contactDescriptions[detail.label as keyof typeof contactDescriptions]}</span>
+                    </span>
+                    <span aria-hidden className="text-primary-glow opacity-70 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                   </a>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-8 flex flex-col gap-3">
-            <Cta href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="size-4" aria-hidden />
-              Chat on WhatsApp
-            </Cta>
-            <Cta href={contact.emailHref} variant="glass">
-              <Mail className="size-4" aria-hidden />
-              Email us
-            </Cta>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-6 rounded-2xl border border-border bg-background/25 p-4">
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Based in <span className="font-medium text-foreground">Bharuch, Gujarat, India</span>. We work with businesses looking for a clear, professional online presence.
+            </p>
           </div>
         </aside>
 
@@ -121,9 +140,7 @@ export function Contact() {
                 className={fieldClass}
               />
               {errors.name ? (
-                <p id={`${id}-name-error`} className="text-sm text-destructive">
-                  {errors.name}
-                </p>
+                <p id={`${id}-name-error`} className="text-sm text-destructive">{errors.name}</p>
               ) : null}
             </div>
 
@@ -141,9 +158,7 @@ export function Contact() {
                 className={fieldClass}
               />
               {errors.email ? (
-                <p id={`${id}-email-error`} className="text-sm text-destructive">
-                  {errors.email}
-                </p>
+                <p id={`${id}-email-error`} className="text-sm text-destructive">{errors.email}</p>
               ) : null}
             </div>
 
@@ -155,9 +170,7 @@ export function Contact() {
                 </SelectTrigger>
                 <SelectContent>
                   {projectTypes.map((type) => (
-                    <SelectItem key={type} value={type}>
-                      {type}
-                    </SelectItem>
+                    <SelectItem key={type} value={type}>{type}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -176,9 +189,7 @@ export function Contact() {
                 className={`${fieldClass} h-auto min-h-32 py-3`}
               />
               {errors.message ? (
-                <p id={`${id}-message-error`} className="text-sm text-destructive">
-                  {errors.message}
-                </p>
+                <p id={`${id}-message-error`} className="text-sm text-destructive">{errors.message}</p>
               ) : null}
             </div>
 
@@ -195,12 +206,7 @@ export function Contact() {
                   <MessageCircle className="size-4" aria-hidden />
                   Continue on WhatsApp
                 </button>
-                <button
-                  type="submit"
-                  name="channel"
-                  value="email"
-                  className={ctaVariants({ variant: "glass" })}
-                >
+                <button type="submit" name="channel" value="email" className={ctaVariants({ variant: "glass" })}>
                   <Mail className="size-4" aria-hidden />
                   Continue by email
                 </button>
@@ -211,24 +217,19 @@ export function Contact() {
           <div role="status" aria-live="polite" className="mt-6 empty:mt-0">
             {ready ? (
               <div className="rounded-2xl border border-primary/40 bg-accent/60 p-5">
-                <p className="font-medium text-foreground">
-                  Your enquiry is ready — it has not been sent yet.
-                </p>
+                <p className="font-medium text-foreground">Your enquiry is ready — it has not been sent yet.</p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   {ready.channel === "whatsapp"
-                    ? "Press send in WhatsApp to deliver it to MK TECH."
-                    : "Press send in your email app to deliver it to MK TECH."}{" "}
+                    ? "Press send in WhatsApp to deliver it to MK Technologies."
+                    : "Press send in your email app to deliver it to MK Technologies."}{" "}
                   If nothing opened,{" "}
                   <a
                     href={ready.href}
-                    {...(ready.channel === "whatsapp"
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
+                    {...(ready.channel === "whatsapp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     className="text-foreground underline decoration-primary/50 underline-offset-4 hover:text-primary-glow"
                   >
                     {ready.channel === "whatsapp" ? "open WhatsApp here" : "open your email app here"}
-                  </a>
-                  .
+                  </a>.
                 </p>
               </div>
             ) : null}
