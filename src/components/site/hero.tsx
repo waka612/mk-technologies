@@ -30,7 +30,7 @@ export function Hero() {
         <div className="relative z-10 min-w-0">
           <div className="hero-status rise inline-flex items-center gap-2 rounded-full px-3 py-2 font-mono text-[0.62rem] tracking-[0.2em] text-primary-glow sm:text-xs">
             <span className="hero-status-dot" />
-            DIGITAL EXPERIENCES · BUILT TO MOVE
+            WEBSITES FOR YOUR BUSINESS
             <Sparkles className="ml-1 size-3.5" aria-hidden />
           </div>
           <p className="eyebrow rise mt-8">{brand.eyebrow}</p>
@@ -53,9 +53,9 @@ export function Hero() {
             </Cta>
           </div>
           <div className="hero-proof rise rise-3 mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-foreground/10 pt-5">
-            <span><i /> STRATEGY-LED DESIGN</span>
-            <span><i /> CLEAN DEVELOPMENT</span>
-            <span><i /> BUILT FOR GROWTH</span>
+            <span><i /> MADE FOR YOUR BUSINESS</span>
+            <span><i /> WORKS ON MOBILE</span>
+            <span><i /> EASY TO CONTACT</span>
           </div>
         </div>
 
