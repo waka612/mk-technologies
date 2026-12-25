@@ -8,7 +8,7 @@ export function About() {
       id="about"
       eyebrow="About"
       title={about.headline.map((line, index) => (
-        <span key={line} className={index === 2 ? "block text-primary-glow" : "block"}>
+        <span key={line} className={index === 1 ? "block text-primary-glow" : "block"}>
           {line}
         </span>
       ))}
