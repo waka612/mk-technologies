@@ -79,9 +79,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="footer-bottom flex flex-col gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="footer-bottom flex flex-col gap-4 border-t border-border pt-6 text-base text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
-          <a href="#home" className="back-to-top footer-link inline-flex min-h-10 w-fit items-center gap-2 rounded-full border border-primary/25 px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary-glow/60 hover:text-primary-glow">
+          <a href="#home" className="back-to-top footer-link inline-flex min-h-12 w-fit items-center gap-2 rounded-full border border-primary/25 px-5 py-2 text-base font-semibold text-foreground transition-colors hover:border-primary-glow/60 hover:text-primary-glow">
             Back to top <span aria-hidden className="text-primary-glow">↑</span>
           </a>
         </div>
