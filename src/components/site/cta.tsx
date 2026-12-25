@@ -8,8 +8,8 @@ export const ctaVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-primary text-primary-foreground shadow-glow hover:bg-primary-glow",
-        glass: "glass text-foreground hover:border-primary/60",
+        primary: "gloss bg-primary text-primary-foreground shadow-glow hover:bg-primary-glow",
+        glass: "glass text-foreground hover:border-primary-glow/60 hover:bg-primary/10",
       },
       size: {
         sm: "h-10 px-4 text-sm",

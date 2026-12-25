@@ -22,7 +22,7 @@ export function Services() {
             <li
               key={service.title}
               className={cn(
-                "reveal glass glass-interactive group relative overflow-hidden rounded-3xl p-6 transition-colors duration-500 hover:border-primary/50 sm:p-8",
+                "reveal glass glass-interactive group relative overflow-hidden rounded-3xl p-6 sm:p-8",
                 index < 2 ? "lg:col-span-3" : "lg:col-span-2",
                 index === 4 && "sm:col-span-2",
               )}
@@ -32,7 +32,7 @@ export function Services() {
                 className="absolute -top-16 -right-16 size-40 rounded-full bg-primary/20 opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-100"
               />
               <div className="flex items-center justify-between">
-                <span className="inline-flex size-11 items-center justify-center rounded-2xl border border-border bg-accent text-primary-glow">
+                <span className="inline-flex size-11 items-center justify-center rounded-2xl glass-inset text-primary-glow">
                   <Icon className="size-5" aria-hidden />
                 </span>
                 <span aria-hidden className="font-mono text-xs tracking-[0.3em] text-muted-foreground">

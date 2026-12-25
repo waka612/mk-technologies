@@ -30,7 +30,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <div className="glass flex items-center justify-between gap-4 rounded-2xl py-2.5 pr-2.5 pl-5">
+        <div className="glass glass-nav flex items-center justify-between gap-4 rounded-2xl py-2.5 pr-2.5 pl-5">
           <a
             href="#home"
             className="font-display text-base font-semibold tracking-[0.22em] text-foreground"

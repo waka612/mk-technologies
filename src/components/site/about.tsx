@@ -16,7 +16,7 @@ export function About() {
     >
       <ul className="grid gap-4 md:grid-cols-2">
         {about.founders.map((founder, index) => (
-          <li key={founder.name} className="reveal glass relative overflow-hidden rounded-3xl p-6 sm:p-10">
+          <li key={founder.name} className="reveal glass glass-interactive relative overflow-hidden rounded-3xl p-6 sm:p-10">
             <span
               aria-hidden
               className="absolute -right-2 -bottom-8 font-display text-[9rem] leading-none font-semibold text-foreground/5 select-none sm:text-[12rem]"

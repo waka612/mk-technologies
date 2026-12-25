@@ -59,7 +59,7 @@ export function Footer() {
           </div>
           <a
             href="#contact"
-            className="cta-motion inline-flex min-h-12 w-full items-center justify-center gap-2 self-start rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-glow transition duration-300 hover:-translate-y-1 hover:bg-primary-glow sm:w-fit lg:self-end"
+            className="cta-motion gloss inline-flex min-h-12 w-full items-center justify-center gap-2 self-start rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-glow transition duration-300 hover:-translate-y-1 hover:bg-primary-glow sm:w-fit lg:self-end"
           >
             Start a Project <ArrowUpRight className="size-4" aria-hidden />
           </a>
@@ -103,7 +103,7 @@ export function Footer() {
                   <a
                     href={href}
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="footer-contact-card group flex h-full min-w-0 items-center gap-3 rounded-2xl border border-border bg-background/35 p-3.5 transition duration-300 hover:-translate-y-1 hover:border-primary/50 hover:bg-accent/50 sm:p-4"
+                    className="footer-contact-card group flex h-full min-w-0 items-center gap-3 rounded-2xl glass-inset p-3.5 transition duration-500 ease-out motion-safe:hover:-translate-y-1 hover:border-primary-glow/50 hover:bg-primary/10 sm:p-4"
                   >
                     <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary-glow transition group-hover:shadow-glow">
                       <Icon className="size-5" aria-hidden />

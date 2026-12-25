@@ -104,7 +104,7 @@ export function Contact() {
                   <a
                     href={detail.href}
                     {...(detail.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="contact-detail-card group flex min-w-0 items-center gap-3 rounded-2xl border border-border bg-background/35 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-accent/50"
+                    className="contact-detail-card group flex min-w-0 items-center gap-3 rounded-2xl glass-inset p-4 transition duration-500 ease-out motion-safe:hover:-translate-y-0.5 hover:border-primary-glow/50 hover:bg-primary/10"
                   >
                     <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary-glow transition group-hover:shadow-glow">
                       <Icon className="size-5" aria-hidden />
@@ -120,7 +120,7 @@ export function Contact() {
               );
             })}
           </ul>
-          <div className="mt-6 rounded-2xl border border-border bg-background/25 p-4">
+          <div className="mt-6 rounded-2xl glass-inset p-4">
             <p className="text-xs leading-relaxed text-muted-foreground">
               Based in <span className="font-medium text-foreground">Bharuch, Gujarat, India</span>. We work with businesses looking for a clear, professional online presence.
             </p>
