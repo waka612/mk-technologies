@@ -16,12 +16,12 @@ export function Footer() {
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-7 border-b border-border pb-9 sm:gap-8 sm:pb-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
           <div className="min-w-0">
-            <p className="eyebrow">LET'S BUILD SOMETHING</p>
+            <p className="eyebrow">LET'S TALK</p>
             <p className="mt-4 max-w-3xl font-display text-[clamp(2.2rem,7vw,5.8rem)] leading-[0.98] font-semibold tracking-tight text-balance text-silver">
               {brand.footerLine}
             </p>
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Have a project in mind? Tell us what your business needs and let's take it from there.
+              Need a website? Tell us what you need.
             </p>
           </div>
           <a href="#contact" className="cta-motion gloss inline-flex min-h-12 w-full items-center justify-center gap-2 self-start rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-glow transition duration-300 hover:-translate-y-1 hover:bg-primary-glow sm:w-fit lg:self-end">
@@ -35,7 +35,7 @@ export function Footer() {
               MK <span className="ml-1 text-primary-glow">TECHNOLOGIES</span>
             </a>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Modern websites and digital experiences for businesses ready to move forward.
+              Websites for local businesses.
             </p>
             <p className="mt-5 flex items-center gap-2 text-sm text-muted-foreground">
               <MapPin className="size-4 shrink-0 text-primary-glow" aria-hidden />
