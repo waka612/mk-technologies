@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 import { brand } from "@/lib/site-content";
 
@@ -11,28 +11,39 @@ export function Hero() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden px-4 pt-32 pb-20 sm:px-6 sm:pt-40 sm:pb-28"
+      className="hero-stage relative isolate overflow-hidden px-4 pt-32 pb-20 sm:px-6 sm:pt-40 sm:pb-28"
     >
-      <div aria-hidden className="hero-backdrop absolute inset-0 -z-10" />
-      <div aria-hidden className="hero-aurora -top-24 right-[-8%] h-[34rem] w-[34rem] -z-10" />
-      <div aria-hidden className="hero-aurora hero-aurora-alt top-[28%] left-[-18%] h-[28rem] w-[28rem] -z-10" />
-      <span aria-hidden className="ambient-particle left-[12%] top-[26%]" />
-      <span aria-hidden className="ambient-particle left-[48%] top-[18%] [animation-delay:1.8s]" />
-      <span aria-hidden className="ambient-particle right-[14%] top-[42%] [animation-delay:3.2s]" />
-      <span aria-hidden className="ambient-particle right-[38%] bottom-[18%] [animation-delay:2.4s]" />
-      <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10">
-        <div className="min-w-0">
-          <p className="eyebrow rise">{brand.eyebrow}</p>
+      <div aria-hidden className="hero-backdrop absolute inset-0 -z-20" />
+      <div aria-hidden className="hero-grid absolute inset-0 -z-10" />
+      <div aria-hidden className="hero-aurora hero-aurora-main -top-32 right-[-8%] h-[38rem] w-[38rem] -z-10" />
+      <div aria-hidden className="hero-aurora hero-aurora-alt top-[30%] left-[-20%] h-[32rem] w-[32rem] -z-10" />
+      <div aria-hidden className="hero-orbit hero-orbit-one -z-10" />
+      <div aria-hidden className="hero-orbit hero-orbit-two -z-10" />
+      <div aria-hidden className="hero-scanline -z-10" />
+      <span aria-hidden className="ambient-particle left-[9%] top-[24%]" />
+      <span aria-hidden className="ambient-particle left-[42%] top-[16%] [animation-delay:1.8s]" />
+      <span aria-hidden className="ambient-particle right-[12%] top-[32%] [animation-delay:3.2s]" />
+      <span aria-hidden className="ambient-particle right-[36%] bottom-[14%] [animation-delay:2.4s]" />
+      <span aria-hidden className="ambient-particle left-[24%] bottom-[20%] [animation-delay:4s]" />
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:min-h-[590px] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-8">
+        <div className="relative z-10 min-w-0">
+          <div className="hero-status rise inline-flex items-center gap-2 rounded-full px-3 py-2 font-mono text-[0.62rem] tracking-[0.2em] text-primary-glow sm:text-xs">
+            <span className="hero-status-dot" />
+            DIGITAL EXPERIENCES · BUILT TO MOVE
+            <Sparkles className="ml-1 size-3.5" aria-hidden />
+          </div>
+          <p className="eyebrow rise mt-8">{brand.eyebrow}</p>
           <h1
             id="hero-heading"
-            className="rise rise-1 mt-6 font-display text-[2.5rem] leading-[1.05] font-semibold tracking-tight text-balance text-silver sm:text-6xl xl:text-7xl"
+            className="rise rise-1 mt-5 max-w-3xl font-display text-[2.8rem] leading-[1.02] font-semibold tracking-[-0.055em] text-balance text-silver sm:text-6xl xl:text-[4.65rem]"
           >
             {brand.headline}
           </h1>
-          <p className="rise rise-2 mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="rise rise-2 mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             {brand.intro}
           </p>
-          <div className="rise rise-3 mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="rise rise-3 mt-10 flex flex-col gap-3 sm:flex-row">
             <Cta href="#contact">
               Start a Project
               <ArrowRight className="size-4" aria-hidden />
@@ -41,11 +52,31 @@ export function Hero() {
               Explore Our Work
             </Cta>
           </div>
+          <div className="hero-proof rise rise-3 mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-foreground/10 pt-5">
+            <span><i /> STRATEGY-LED DESIGN</span>
+            <span><i /> CLEAN DEVELOPMENT</span>
+            <span><i /> BUILT FOR GROWTH</span>
+          </div>
         </div>
-        <div className="rise rise-2 px-4 sm:px-16 lg:px-0">
-          <GlassVisual />
+
+        <div className="hero-visual-wrap rise rise-2 relative mx-auto w-full max-w-[34rem] px-3 sm:px-10 lg:px-0">
+          <div className="hero-visual-halo" />
+          <div className="hero-visual-frame">
+            <div className="hero-visual-topline">
+              <span>MK / DIGITAL STUDIO</span>
+              <span className="flex items-center gap-2"><i /> ONLINE</span>
+            </div>
+            <GlassVisual />
+            <div className="hero-visual-bottomline">
+              <span>DESIGNING WHAT'S NEXT</span>
+              <span>BHARUCH · INDIA</span>
+            </div>
+          </div>
+          <div className="hero-float-tag hero-float-tag-top">01 <b>IDEA</b></div>
+          <div className="hero-float-tag hero-float-tag-bottom">02 <b>IMPACT</b></div>
         </div>
       </div>
+      <div aria-hidden className="hero-bottom-rule mx-auto mt-16 max-w-6xl" />
     </section>
   );
 }
