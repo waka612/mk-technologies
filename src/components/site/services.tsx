@@ -11,9 +11,9 @@ export function Services() {
   return (
     <Section
       id="services"
-      eyebrow="Services"
-      title="Websites, built for the business behind them."
-      description="Five things we do, and do properly."
+      eyebrow="What We Do"
+      title="What can we build for you?"
+      description="Simple, modern websites made for your business."
     >
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
         {services.map((service, index) => {
