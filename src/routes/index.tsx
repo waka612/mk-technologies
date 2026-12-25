@@ -9,9 +9,9 @@ import { Hero } from "@/components/site/hero";
 import { Services } from "@/components/site/services";
 import { Work } from "@/components/site/work";
 
-const title = "MK TECH — Websites That Move Businesses Forward";
+const title = "MK Technologies — Websites for Your Business";
 const description =
-  "MK TECH designs and builds modern, professional websites that help businesses establish a powerful online presence.";
+  "We build clean, modern websites that help people find your business and contact you.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
