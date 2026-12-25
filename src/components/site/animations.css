@@ -87,3 +87,39 @@
     animation: sheen-pass .85s ease-out;
   }
 }
+
+/* Footer and contact polish */
+.footer-glow {
+  background:
+    radial-gradient(55% 85% at 8% 100%, oklch(0.7 0.17 256 / 18%), transparent 72%),
+    radial-gradient(45% 70% at 92% 100%, oklch(0.82 0.12 235 / 12%), transparent 72%);
+  filter: blur(28px);
+  pointer-events: none;
+}
+.footer-contact-card {
+  position: relative;
+  overflow: hidden;
+}
+.footer-contact-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 22%, oklch(1 0 0 / 8%) 48%, transparent 72%);
+  transform: translateX(-130%) skewX(-18deg);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .footer-contact-card:hover::after {
+    animation: sheen-pass 1s ease-out;
+  }
+}
+.footer-link {
+  text-underline-offset: 5px;
+}
+.footer-link:hover {
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-contact-card, .footer-link { transition: none !important; }
+  .footer-contact-card::after { display: none; }
+}
