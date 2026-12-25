@@ -216,15 +216,6 @@
   backdrop-filter: var(--glass-backdrop);
   text-shadow: var(--text-on-glass);
 }
-.hero-visual-frame::before {
-  content: "";
-  position: absolute;
-  inset: -260px;
-  pointer-events: none;
-  background: var(--caustics) 0 0 / 520px 520px;
-  opacity: .32;
-  mix-blend-mode: screen;
-}
 .hero-visual-topline, .hero-visual-bottomline {
   position: relative;
   z-index: 2;
@@ -277,9 +268,6 @@
   .hero-float-tag { padding: .5rem .7rem; font-size: .55rem; }
   .hero-proof { gap: .65rem 1rem; font-size: .5rem; }
   .hero-orbit { left: 50%; }
-}
-@media (hover: hover) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .hero-visual-frame::before { animation: caustic-drift 48s linear infinite; will-change: transform; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-orbit-one, .hero-orbit-two, .hero-scanline, .hero-status-dot, .hero-visual-topline i, .hero-visual-halo, .hero-float-tag { animation: none !important; }
