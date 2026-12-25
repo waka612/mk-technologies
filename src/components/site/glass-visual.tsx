@@ -1,7 +1,7 @@
 /** Decorative, code-drawn liquid-glass composition. No images, so it loads instantly. */
 export function GlassVisual() {
   return (
-    <div aria-hidden className="relative mx-auto aspect-square w-full max-w-md lg:max-w-none">
+    <div aria-hidden className="hero-diagram-float relative mx-auto aspect-square w-full max-w-md lg:max-w-none">
       <div className="absolute inset-[8%] rounded-full bg-primary/35 blur-3xl" />
       <div className="absolute top-[4%] right-[2%] size-[38%] rounded-full bg-primary-glow/25 blur-2xl float-slow" />
 
