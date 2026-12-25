@@ -22,17 +22,19 @@ type Channel = "whatsapp" | "email";
 const fieldClass =
   "h-12 rounded-xl border-input bg-background/40 text-base text-foreground placeholder:text-muted-foreground/70";
 
-const contactIcons = {
-  Email: Mail,
-  WhatsApp: MessageCircle,
-  Phone,
-} as const;
-
-const contactDescriptions = {
+const contactDescriptions: Record<string, string> = {
   Email: "Best for detailed project enquiries",
-  WhatsApp: "Quick questions and project chat",
-  Phone: "Talk directly with our team",
-} as const;
+  "WhatsApp · 1": "Chat with our primary WhatsApp",
+  "WhatsApp · 2": "Chat with our second WhatsApp",
+  "Call · 1": "Call our primary contact number",
+  "Call · 2": "Call our second contact number",
+};
+
+function getContactIcon(label: string) {
+  if (label === "Email") return Mail;
+  if (label.startsWith("WhatsApp")) return MessageCircle;
+  return Phone;
+}
 
 export function Contact() {
   const id = useId();
@@ -96,21 +98,21 @@ export function Contact() {
           </div>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             {contactDetails.map((detail) => {
-              const Icon = contactIcons[detail.label as keyof typeof contactIcons];
+              const Icon = getContactIcon(detail.label);
               return (
-                <li key={detail.label} className="min-w-0">
+                <li key={detail.label} className="reveal min-w-0">
                   <a
                     href={detail.href}
                     {...(detail.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="group flex min-w-0 items-center gap-3 rounded-2xl border border-border bg-background/35 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-accent/50"
+                    className="contact-detail-card group flex min-w-0 items-center gap-3 rounded-2xl border border-border bg-background/35 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-accent/50"
                   >
                     <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary-glow transition group-hover:shadow-glow">
                       <Icon className="size-5" aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase">{detail.label}</span>
-                      <span className="mt-1 block break-all text-sm font-semibold text-foreground sm:break-words">{detail.value}</span>
-                      <span className="mt-1 block text-xs text-muted-foreground">{contactDescriptions[detail.label as keyof typeof contactDescriptions]}</span>
+                      <span className="mt-1 block break-all text-sm font-semibold text-foreground">{detail.value}</span>
+                      <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{contactDescriptions[detail.label]}</span>
                     </span>
                     <span aria-hidden className="text-primary-glow opacity-70 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                   </a>
@@ -139,9 +141,7 @@ export function Contact() {
                 aria-describedby={errors.name ? `${id}-name-error` : undefined}
                 className={fieldClass}
               />
-              {errors.name ? (
-                <p id={`${id}-name-error`} className="text-sm text-destructive">{errors.name}</p>
-              ) : null}
+              {errors.name ? <p id={`${id}-name-error`} className="text-sm text-destructive">{errors.name}</p> : null}
             </div>
 
             <div className="space-y-2">
@@ -157,9 +157,7 @@ export function Contact() {
                 aria-describedby={errors.email ? `${id}-email-error` : undefined}
                 className={fieldClass}
               />
-              {errors.email ? (
-                <p id={`${id}-email-error`} className="text-sm text-destructive">{errors.email}</p>
-              ) : null}
+              {errors.email ? <p id={`${id}-email-error`} className="text-sm text-destructive">{errors.email}</p> : null}
             </div>
 
             <div className="space-y-2 sm:col-span-2">
@@ -169,9 +167,7 @@ export function Contact() {
                   <SelectValue placeholder="Choose a service" />
                 </SelectTrigger>
                 <SelectContent>
-                  {projectTypes.map((type) => (
-                    <SelectItem key={type} value={type}>{type}</SelectItem>
-                  ))}
+                  {projectTypes.map((type) => <SelectItem key={type} value={type}>{type}</SelectItem>)}
                 </SelectContent>
               </Select>
             </div>
@@ -188,9 +184,7 @@ export function Contact() {
                 aria-describedby={errors.message ? `${id}-message-error` : undefined}
                 className={`${fieldClass} h-auto min-h-32 py-3`}
               />
-              {errors.message ? (
-                <p id={`${id}-message-error`} className="text-sm text-destructive">{errors.message}</p>
-              ) : null}
+              {errors.message ? <p id={`${id}-message-error`} className="text-sm text-destructive">{errors.message}</p> : null}
             </div>
 
             <div className="flex flex-col gap-4 sm:col-span-2">
