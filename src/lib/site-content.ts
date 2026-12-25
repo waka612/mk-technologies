@@ -6,7 +6,7 @@
 export const brand = {
   name: "MK TECH",
   eyebrow: "WEBSITES FOR LOCAL BUSINESSES",
-  headline: "A Better Website for Your Business.",
+  headline: "Take Your Business Online with MK Tech.",
   intro:
     "We build clean, modern websites that help people find your business and contact you.",
   footerLine: "LET'S GROW YOUR BUSINESS ONLINE",
