@@ -384,3 +384,41 @@
   .hero-diagram-float, .scroll-progress-fill { animation: none !important; }
   .hero-diagram-float { filter: none; }
 }
+
+
+/* Premium 3D hover depth: restrained movement, soft shadow and glass reflections. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .glass-interactive {
+    transform: perspective(1200px) translate3d(0, 0, 0);
+    transform-style: preserve-3d;
+    box-shadow:
+      var(--glass-shadow),
+      0 18px 42px -32px oklch(0 0 0 / 92%),
+      0 8px 26px -22px oklch(0.7 0.17 256 / 42%);
+  }
+
+  .glass-interactive:hover {
+    transform: perspective(1200px) translate3d(0, -8px, 16px) rotateX(1.2deg) rotateY(-1deg);
+    box-shadow:
+      inset 0 1px 1px oklch(1 0 0 / 48%),
+      inset 0 22px 26px -20px oklch(1 0 0 / 40%),
+      inset 0 -26px 32px -22px oklch(0.7 0.17 256 / 70%),
+      0 0 44px -14px oklch(0.7 0.17 256 / 55%),
+      0 34px 58px -30px oklch(0 0 0 / 94%);
+  }
+
+  .hero-visual-wrap {
+    transform-style: preserve-3d;
+  }
+
+  .hero-visual-wrap .hero-float-tag {
+    transform: translateZ(42px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-interactive {
+    transform: none !important;
+    box-shadow: var(--glass-shadow);
+  }
+}
