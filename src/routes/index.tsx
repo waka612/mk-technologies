@@ -56,9 +56,84 @@ function ScrollProgress() {
   );
 }
 
+function ParallaxFallback() {
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const supportsNative =
+      typeof CSS !== "undefined" &&
+      CSS.supports("animation-timeline: scroll(root block)") &&
+      CSS.supports("animation-timeline: view()");
+
+    if (reducedMotion.matches || supportsNative) return;
+
+    const layers = Array.from(
+      document.querySelectorAll<HTMLElement>(".parallax-hero, .parallax-view"),
+    );
+    let frame = 0;
+
+    const getShift = (element: HTMLElement) => {
+      if (element.classList.contains("parallax-back")) {
+        return window.innerWidth >= 640 ? 150 : 90;
+      }
+      if (element.classList.contains("parallax-mid")) {
+        return window.innerWidth >= 640 ? 88 : 54;
+      }
+      if (element.classList.contains("parallax-front")) {
+        return window.innerWidth >= 640 ? -118 : -68;
+      }
+      return window.innerWidth >= 640 ? 170 : 110;
+    };
+
+    const update = () => {
+      frame = 0;
+      const viewport = window.innerHeight || 1;
+      for (const element of layers) {
+        const shift = getShift(element);
+        let offset = 0;
+
+        if (element.classList.contains("parallax-hero")) {
+          const progress = Math.min(1, Math.max(0, window.scrollY / viewport));
+          offset = shift * progress;
+        } else {
+          const rect = element.getBoundingClientRect();
+          const progress = Math.min(
+            1,
+            Math.max(0, (viewport - rect.top) / (viewport + rect.height)),
+          );
+          offset = shift * (progress * 2 - 1);
+        }
+
+        element.style.translate = `0 ${offset.toFixed(1)}px`;
+      }
+    };
+
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    reducedMotion.addEventListener("change", schedule);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      reducedMotion.removeEventListener("change", schedule);
+      layers.forEach((element) => {
+        element.style.removeProperty("translate");
+      });
+    };
+  }, []);
+
+  return null;
+}
+
 function Index() {
   return (
     <>
+      <ParallaxFallback />
       <ScrollProgress />
       <a
         href="#main"
