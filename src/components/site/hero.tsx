@@ -48,11 +48,17 @@ export function Hero() {
           <p className="rise rise-2 mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             {brand.intro}
           </p>
-          <div className="rise rise-3 mt-10 flex flex-col gap-3 sm:flex-row">
+          <div className="rise rise-3 mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Cta href="#contact">
               Start a Project
               <ArrowRight className="size-4" aria-hidden />
             </Cta>
+            <a
+              href="/preview.html"
+              className="cta-motion relative inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-[transform,box-shadow,background-color,border-color] duration-300 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 gloss bg-primary text-primary-foreground shadow-glow hover:bg-primary-glow h-12 px-6 text-sm sm:text-base"
+            >
+              Preview your own website
+            </a>
             <Cta href="#work" variant="glass">
               Explore Our Work
             </Cta>
