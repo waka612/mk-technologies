@@ -104,7 +104,96 @@
     @media(max-width:900px){.studio{grid-template-columns:1fr}.controls{order:0}.preview-panel{order:1}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.stage{min-height:500px}}
     @media(max-width:600px){.shell{padding-inline:14px;padding-bottom:38px}.topbar{height:68px}.top-links{gap:12px}.top-links a:not(.top-cta){display:none}.top-cta{padding:8px 12px}.intro{padding:48px 0 24px}.intro h1{font-size:clamp(38px,12vw,55px)}.studio{margin-top:20px;gap:13px}.controls{padding:18px}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.preview-panel{padding:12px}.stage{min-height:470px;padding:9px}.browser{min-height:440px}.browser.mobile{height:500px;min-height:500px}.demo{min-height:406px}.demo-hero{min-height:225px;padding:28px 6%}.demo-title{font-size:29px}.demo-cards{gap:7px}.demo-card-art{height:58px;font-size:23px}.demo-card-copy{padding:7px}.demo-card-copy b{font-size:9px}.demo-nav-links{gap:7px;font-size:8px}.demo-nav-cta{padding:7px 9px}.preview-footer{align-items:stretch;flex-direction:column}.whatsapp{width:100%}.bottom{flex-direction:column;align-items:flex-start;line-height:1.7}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-  </style>
+  
+/* Distinct category compositions + unmistakable business-name branding */
+.brand-name-display{display:block;max-width:100%;font:800 clamp(32px,6.4vw,78px)/.96 "Space Grotesk";letter-spacing:-.075em;overflow-wrap:anywhere;text-wrap:balance;color:#fff;text-shadow:0 6px 34px #0005}
+.brand-tagline{margin:14px 0 0;font:700 clamp(13px,1.8vw,20px)/1.25 "Space Grotesk";color:rgba(255,255,255,.95)}
+.brand-support{margin:10px 0 0;max-width:420px;font-size:11px;line-height:1.7;color:#ffffffc9}
+.brand-hero{position:relative;min-height:330px;padding:40px 6%;display:flex;align-items:center;overflow:hidden;background:var(--demo-hero,#142d4b);color:white}
+.brand-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0006,transparent 80%),radial-gradient(circle at 80% 45%,#ffffff22,transparent 30%)}
+.brand-hero-copy{position:relative;z-index:2;width:72%}
+.brand-hero-art{position:absolute;right:4%;top:10%;width:35%;height:80%;display:grid;place-items:center;font-size:clamp(85px,16vw,180px);filter:drop-shadow(0 18px 24px #0005)}
+.brand-hero-art:before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff44;box-shadow:0 0 0 24px #ffffff09}
+.brand-hero-art span{position:relative}
+.demo-kicker{font:9px "DM Mono";letter-spacing:.16em;color:var(--demo-highlight,#c7e5ff)}
+.demo-button{display:inline-block;margin-top:18px;padding:10px 15px;border-radius:4px;background:var(--demo-accent,#176fd1);color:white;font-size:10px;font-weight:800}
+.demo-section-title{font:700 20px "Space Grotesk";letter-spacing:-.05em;margin:0 0 14px}
+.demo-section{padding:24px 5% 30px}
+.demo-footer{font-size:10px}
+.hotel-layout .brand-hero{min-height:350px;background:linear-gradient(120deg,#112a35,#245363)}
+.hotel-booking,.property-search{position:relative;z-index:3;margin:-20px 5% 0;padding:13px;background:#fff;color:#20303b;border-radius:8px;box-shadow:0 12px 30px #10203022;display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px}
+.hotel-booking span,.property-search span{font-size:8px;color:#71808d}.hotel-booking b,.property-search b{display:block;font-size:10px;margin-top:3px}
+.hotel-rooms,.property-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.hotel-room,.property-card{background:#fff;border-radius:8px;overflow:hidden}
+.hotel-room{display:flex;gap:12px;align-items:center;padding:12px}
+.hotel-room-art,.property-art{display:grid;place-items:center;background:linear-gradient(135deg,#d9e7e5,#8caeaa);font-size:38px}
+.hotel-room-art{width:40%;min-height:85px}
+.restaurant-layout .brand-hero{min-height:360px;background:linear-gradient(90deg,#27100ddd,#27100d44),linear-gradient(135deg,#642b1d,#c57a42)}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.menu-item{display:flex;align-items:center;gap:11px;padding:11px;background:white;border-radius:8px}
+.menu-icon{width:48px;height:48px;display:grid;place-items:center;background:#f7e8da;border-radius:6px;font-size:25px;flex:none}
+.menu-item b,.product-info b,.property-card b,.course-row b{display:block;font:700 11px "Space Grotesk"}
+.menu-item small,.product-info small,.property-card small,.course-row small{font-size:8px;color:#718096}
+.store-layout .brand-hero{min-height:230px;background:linear-gradient(110deg,#14283c,#426d91)}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.product-card{background:white;border-radius:8px;overflow:hidden}
+.product-art{height:115px;display:grid;place-items:center;font-size:48px;background:linear-gradient(145deg,#edf2f7,#cad8e5)}
+.product-info{padding:10px}.product-price{display:block;margin-top:6px;font-size:10px;font-weight:800}
+.clothing-layout .brand-hero{min-height:380px;background:linear-gradient(110deg,#241e1b,#574438 58%,#b49a7d)}
+.clothing-layout .brand-hero-copy{width:60%}
+.fashion-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:10px}
+.fashion-tile{min-height:130px;display:grid;place-items:center;background:linear-gradient(145deg,#e7d8c8,#aa8d73);border-radius:5px;font-size:48px}
+.salon-layout .brand-hero{min-height:350px;background:linear-gradient(120deg,#302039,#73547b)}
+.salon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.salon-service{padding:20px 8px;text-align:center;background:#fff;border-radius:48% 48% 8px 8px}
+.salon-service span{font-size:30px;display:block;margin-bottom:8px}.salon-service b{font:700 10px "Space Grotesk"}
+.gym-layout .brand-hero{min-height:370px;background:linear-gradient(110deg,#111a1b,#263b31)}
+.gym-layout .brand-name-display{text-transform:uppercase;font-style:italic}
+.gym-stats,.corporate-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.gym-stat{padding:16px;background:#17231e;color:white;border-left:3px solid #9ad17c}
+.gym-stat b{display:block;font:700 22px "Space Grotesk";color:#c3ef9c}.gym-stat span,.corporate-stat span{font-size:8px}
+.realestate-layout .brand-hero{min-height:300px;background:linear-gradient(110deg,#142c40,#426d86)}
+.property-art{height:105px;font-size:48px}.property-card>div:last-child{padding:10px}
+.portfolio-layout .brand-hero{min-height:260px;background:#171c2d}
+.portfolio-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-auto-rows:105px;gap:9px}
+.portfolio-tile{display:grid;place-items:center;border-radius:6px;background:linear-gradient(135deg,#d8dff8,#7284c6);font-size:40px}
+.portfolio-tile:first-child{grid-row:span 2;background:linear-gradient(135deg,#253252,#8b9bce)}
+.portfolio-tile:last-child{grid-column:span 2}
+.education-layout .brand-hero{min-height:310px;background:linear-gradient(110deg,#142c46,#2865a2)}
+.course-list{display:grid;gap:8px}
+.course-row{display:flex;align-items:center;gap:12px;padding:12px;background:#fff;border-radius:7px}
+.course-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:7px;background:#e6f0fb;font-size:21px}
+.travel-layout .brand-hero{min-height:360px;background:linear-gradient(110deg,#103247,#257b8b)}
+.destination-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.destination{height:140px;padding:12px;display:flex;flex-direction:column;justify-content:end;color:#fff;border-radius:7px;background:linear-gradient(0deg,#092433dd,transparent 80%),linear-gradient(135deg,#5fa7ad,#b9d8d2);font-size:24px}
+.destination b{font:700 11px "Space Grotesk"}.destination small{font-size:8px}
+.corporate-layout .brand-hero{min-height:320px;background:linear-gradient(115deg,#17263b,#345987)}
+.corporate-stat{padding:17px;background:#fff;border-radius:6px;border-top:2px solid #397fca}
+.corporate-stat b{font:700 22px "Space Grotesk";display:block;color:#173c66}
+.custom-layout .brand-hero{min-height:350px;background:linear-gradient(110deg,#142c46,#2865a2)}
+.demo-mobile .brand-hero{min-height:280px;padding:28px 6%}
+.demo-mobile .brand-hero-copy{width:100%}
+.demo-mobile .brand-name-display{font-size:clamp(31px,9vw,45px);max-width:100%}
+.demo-mobile .brand-hero-art{right:-8%;width:38%;font-size:85px;opacity:.38}
+.demo-mobile .hotel-booking,.demo-mobile .property-search{grid-template-columns:repeat(2,1fr)}
+.demo-mobile .product-grid{grid-template-columns:repeat(2,1fr)}.demo-mobile .product-card:last-child{display:none}
+.demo-mobile .menu-grid{grid-template-columns:1fr}
+.demo-mobile .salon-grid{grid-template-columns:repeat(2,1fr)}
+.demo-mobile .gym-stats,.demo-mobile .corporate-stats{grid-template-columns:repeat(2,1fr)}
+.demo-mobile .corporate-stat:last-child{display:none}
+.demo-mobile .portfolio-grid{grid-template-columns:1fr 1fr;grid-auto-rows:90px}
+.demo-mobile .portfolio-tile:first-child{grid-row:span 2}.demo-mobile .portfolio-tile:last-child{grid-column:span 1}
+.demo-mobile .destination-grid{grid-template-columns:1fr 1fr}
+@media(max-width:600px){
+ .brand-name-display{font-size:clamp(30px,8vw,43px)}.brand-hero{min-height:285px;padding:28px 6%}.brand-hero-copy{width:90%}.brand-hero-art{right:-10%;width:38%;font-size:90px;opacity:.5}
+ .hotel-booking,.property-search{grid-template-columns:repeat(2,1fr)}.hotel-rooms,.property-grid{grid-template-columns:1fr}.product-grid{grid-template-columns:repeat(2,1fr)}.product-card:last-child{display:none}
+ .menu-grid{grid-template-columns:1fr}.fashion-grid{grid-template-columns:1fr 1fr}.fashion-tile:first-child{grid-column:span 2}
+ .salon-grid{grid-template-columns:1fr 1fr}.gym-stats,.corporate-stats{grid-template-columns:1fr 1fr}
+ .portfolio-grid{grid-template-columns:1fr 1fr;grid-auto-rows:90px}.portfolio-tile:first-child{grid-row:span 2}.portfolio-tile:last-child{grid-column:span 1}
+ .destination-grid{grid-template-columns:1fr 1fr}
+}
+
+</style>
 </head>
 <body>
   <div class="shell">
@@ -169,68 +258,45 @@
   </div>
 
   <script>
-    const categories = [
-      {id:"hotel",name:"Hotel",icon:"⌂",title:"A stay worth remembering.",eyebrow:"WELCOME TO YOUR NEXT GETAWAY",desc:"Thoughtful hospitality, beautiful spaces and everything you need for a comfortable stay.",action:"Explore rooms",section:"Discover your stay",cards:[["🛏️","Comfortable rooms","Relax in thoughtfully designed spaces."],["🍽️","Dining experience","Enjoy fresh flavours and warm service."],["✨","Guest services","Everything you need, all in one place."]],colors:["#102d40","#1c6177","#d7edf0","#f3f8f8"]},
-      {id:"restaurant",name:"Restaurant / Café",icon:"♨",title:"Good food. Great moments.",eyebrow:"FRESH FROM OUR KITCHEN",desc:"A welcoming place for memorable meals, signature flavours and time well spent.",action:"View our menu",section:"Made to be enjoyed",cards:[["🍲","Signature dishes","Discover the flavours everyone loves."],["🥗","Fresh ingredients","Quality ingredients in every serving."],["☕","Coffee & more","A little something for every mood."]],colors:["#351b20","#9a4734","#f2d8c8","#fff6ef"]},
-      {id:"store",name:"Online Store",icon:"◇",title:"Find your next favourite.",eyebrow:"THE COLLECTION IS HERE",desc:"Explore a curated collection, discover new arrivals and shop with confidence.",action:"Explore collection",section:"Shop the highlights",cards:[["✦","New arrivals","Fresh finds, just added."],["◈","Customer favourites","The pieces people love most."],["▣","Special offers","Something special, for a limited time."]],colors:["#172333","#315c78","#d8e6f2","#f5f7fa"]},
-      {id:"clothing",name:"Clothing Store",icon:"✧",title:"Style that speaks you.",eyebrow:"THE NEW SEASON EDIT",desc:"Discover pieces made to fit your style, from everyday essentials to standout looks.",action:"Explore collection",section:"The latest edit",cards:[["👕","Everyday wear","Comfort meets effortless style."],["🧥","New season","Fresh looks for every occasion."],["👟","Accessories","Complete the look your way."]],colors:["#25201d","#766052","#eadfd3","#faf7f2"]},
-      {id:"salon",name:"Salon & Spa",icon:"✂",title:"Your time. Your glow.",eyebrow:"A MOMENT JUST FOR YOU",desc:"Expert care, thoughtful treatments and a space to feel refreshed and renewed.",action:"Explore services",section:"Our signature services",cards:[["✂️","Hair studio","Cuts and styling made for you."],["💆","Skin & spa","A little time to reset and recharge."],["💅","Beauty care","The finishing touches you love."]],colors:["#33213b","#895e91","#ead8ed","#fbf6fc"]},
-      {id:"gym",name:"Gym & Fitness",icon:"↗",title:"Stronger starts here.",eyebrow:"YOUR NEXT CHAPTER STARTS NOW",desc:"Train with purpose, build consistency and find the support to keep moving forward.",action:"Explore membership",section:"Find your training",cards:[["🏋️","Strength training","Build confidence one session at a time."],["🧘","Group sessions","Move, learn and grow together."],["⚡","Personal coaching","Guidance that keeps you on track."]],colors:["#151f25","#45634f","#d4e5d8","#f4f8f4"]},
-      {id:"realestate",name:"Real Estate",icon:"⌂",title:"Find a place to call home.",eyebrow:"PROPERTY, MADE PERSONAL",desc:"Explore spaces, discover neighbourhoods and take the next step with confidence.",action:"Explore properties",section:"Featured properties",cards:[["🏡","Family homes","Spaces for the life you imagine."],["🏢","Modern apartments","Comfort and convenience, connected."],["📍","Prime locations","Find the right place to begin."]],colors:["#1a2b3c","#4c718e","#dce8f1","#f6f8fa"]},
-      {id:"portfolio",name:"Portfolio",icon:"▤",title:"Ideas made visible.",eyebrow:"SELECTED WORK & CREATIVE THINKING",desc:"A focused space to showcase your work, tell your story and make a lasting impression.",action:"View selected work",section:"A few highlights",cards:[["✳","Featured project","A closer look at the process."],["◫","Creative direction","Thoughtful ideas, carefully made."],["↗","Let's collaborate","Have something in mind? Let's talk."]],colors:["#171c2d","#4b5caa","#dce1fa","#f7f8ff"]},
-      {id:"education",name:"Coaching / Institute",icon:"▣",title:"Learn today. Lead tomorrow.",eyebrow:"YOUR JOURNEY STARTS HERE",desc:"Discover courses, meet your mentors and take the next step towards your goals.",action:"Explore courses",section:"Explore our programmes",cards:[["📘","Expert-led learning","Learn with clear guidance and support."],["🎓","Career-focused courses","Build skills for what comes next."],["🗓️","Flexible batches","Find a schedule that works for you."]],colors:["#142b46","#2865a2","#d8e8f8","#f4f8fd"]},
-      {id:"travel",name:"Travel & Tourism",icon:"✈",title:"The world is waiting.",eyebrow:"PLAN YOUR NEXT ESCAPE",desc:"Find inspiration, explore destinations and make your next journey unforgettable.",action:"Explore destinations",section:"Where will you go?",cards:[["🏝️","Beach escapes","Slow down beside the sea."],["🏔️","Mountain trails","Find a fresh perspective."],["🗺️","Custom journeys","A trip shaped around you."]],colors:["#12364a","#287e91","#d3edf0","#f4fbfb"]},
-      {id:"corporate",name:"Corporate Business",icon:"▥",title:"Built on trust. Ready for what's next.",eyebrow:"YOUR PARTNER IN PROGRESS",desc:"Clear solutions, reliable expertise and a team focused on moving your business forward.",action:"Discover our services",section:"What we bring",cards:[["◈","Our expertise","Experience that makes a difference."],["◎","Our approach","Practical thinking, clear outcomes."],["↗","Let's connect","Start a conversation with our team."]],colors:["#17253a","#345d91","#dbe7f6","#f6f8fc"]},
-      {id:"custom",name:"Other Business",icon:"＋",title:"Your business deserves a great website.",eyebrow:"MADE AROUND YOUR IDEAS",desc:"Whatever you do, we'll help you present your business clearly and professionally online.",action:"Tell us your idea",section:"A better online presence",cards:[["✦","Show what you do","Make your services easy to understand."],["◎","Build trust","Give visitors a reason to choose you."],["↗","Get enquiries","Make it easy to get in touch."]],colors:["#142b46","#2865a2","#d8e8f8","#f4f8fd"]}
-    ];
 
-    const $ = id => document.getElementById(id);
-    let selected = categories[0];
-    let device = "desktop";
-    const categoryRoot = $("categories");
+const categories=[
+{id:"hotel",name:"Hotel",icon:"⌂",title:"A stay worth remembering.",eyebrow:"WELCOME TO YOUR NEXT GETAWAY",desc:"Thoughtful hospitality, beautiful spaces and everything you need for a comfortable stay.",action:"Explore rooms",brandLabel:"YOUR NEXT ESCAPE",art:"🏨",cards:[["🛏️","Deluxe rooms","Comfort designed around you."],["🍽️","Dining","A memorable dining experience."],["✨","Guest services","Thoughtful touches throughout."]]},
+{id:"restaurant",name:"Restaurant / Café",icon:"♨",title:"Good food. Great moments.",eyebrow:"FRESH FROM OUR KITCHEN",desc:"A welcoming place for memorable meals, signature flavours and time well spent.",action:"Explore the menu",brandLabel:"A TASTE TO REMEMBER",art:"🍽️",cards:[["🍲","Signature dishes","Made fresh, served with care."],["🥗","Fresh favourites","Colourful, seasonal and delicious."],["☕","Coffee & desserts","A little something for every mood."]]},
+{id:"store",name:"Online Store",icon:"◇",title:"Find your next favourite.",eyebrow:"THE COLLECTION IS HERE",desc:"Discover new arrivals and explore a collection selected with you in mind.",action:"Shop the collection",brandLabel:"DISCOVER SOMETHING NEW",art:"🛍️",cards:[["⌚","Everyday essentials","Thoughtful picks for every day."],["🎧","Featured collection","Explore the latest arrivals."],["🎁","Gift favourites","Find something worth sharing."]]},
+{id:"clothing",name:"Clothing Store",icon:"✧",title:"Style that speaks you.",eyebrow:"THE NEW SEASON EDIT",desc:"Discover pieces made to fit your style, from everyday essentials to standout looks.",action:"Explore the edit",brandLabel:"DRESS YOUR WAY",art:"👗",cards:[["👕","Everyday wear","Effortless pieces, made to move."],["🧥","New season","A fresh take on timeless style."],["👟","Accessories","Finish your look."]]},
+{id:"salon",name:"Salon & Spa",icon:"✂",title:"Your time. Your glow.",eyebrow:"A MOMENT JUST FOR YOU",desc:"Expert care, thoughtful treatments and a space to feel refreshed and renewed.",action:"Discover treatments",brandLabel:"MAKE TIME FOR YOU",art:"💇",cards:[["✂️","Hair studio","Cuts and styling made for you."],["💆","Skin & spa","Pause, relax and recharge."],["💅","Beauty care","The finishing touches you love."]]},
+{id:"gym",name:"Gym & Fitness",icon:"↗",title:"Stronger starts here.",eyebrow:"YOUR NEXT CHAPTER STARTS NOW",desc:"Train with purpose, build consistency and find the support to keep moving forward.",action:"Explore membership",brandLabel:"NO SHORTCUTS. JUST PROGRESS.",art:"🏋️",cards:[["🏋️","Strength zone","Build strength with purpose."],["⚡","Group training","Energy that moves together."],["🎯","Personal coaching","A plan built around your goals."]]},
+{id:"realestate",name:"Real Estate",icon:"⌂",title:"Find a place to call home.",eyebrow:"PROPERTY, MADE PERSONAL",desc:"Explore spaces, discover neighbourhoods and take the next step with confidence.",action:"View properties",brandLabel:"YOUR NEXT ADDRESS",art:"🏡",cards:[["🏡","Family homes","Room for the life you imagine."],["🏢","Modern apartments","Comfort and convenience."],["📍","Prime locations","Find your place in the city."]]},
+{id:"portfolio",name:"Portfolio",icon:"▤",title:"Ideas made visible.",eyebrow:"SELECTED WORK & CREATIVE THINKING",desc:"A focused space to showcase your work, tell your story and make a lasting impression.",action:"Explore selected work",brandLabel:"CREATIVE WORK. CLEAR IMPACT.",art:"✳",cards:[["✳","Featured project","A closer look at the process."],["◫","Creative direction","Ideas brought to life."],["↗","Let's collaborate","Have something in mind?"]]},
+{id:"education",name:"Coaching / Institute",icon:"▣",title:"Learn today. Lead tomorrow.",eyebrow:"YOUR JOURNEY STARTS HERE",desc:"Discover courses, meet your mentors and take the next step towards your goals.",action:"Explore programmes",brandLabel:"YOUR FUTURE STARTS HERE",art:"🎓",cards:[["📘","Expert-led learning","Learn with clear guidance."],["🎓","Career-focused courses","Build skills for what comes next."],["🗓️","Flexible batches","Find a schedule that works."]]},
+{id:"travel",name:"Travel & Tourism",icon:"✈",title:"The world is waiting.",eyebrow:"PLAN YOUR NEXT ESCAPE",desc:"Find inspiration, explore destinations and make your next journey unforgettable.",action:"Explore destinations",brandLabel:"GO BEYOND THE ORDINARY",art:"✈️",cards:[["🏝️","Island escapes","Slow down beside the sea."],["🏔️","Mountain trails","Find a fresh perspective."],["🗺️","Custom journeys","A trip shaped around you."]]},
+{id:"corporate",name:"Corporate Business",icon:"▥",title:"Built on trust. Ready for what's next.",eyebrow:"YOUR PARTNER IN PROGRESS",desc:"Clear solutions, reliable expertise and a team focused on moving your business forward.",action:"Discover our services",brandLabel:"MOVING BUSINESS FORWARD",art:"🏙️",cards:[["◈","Our expertise","Experience that makes a difference."],["◎","Our approach","Practical thinking, clear outcomes."],["↗","Let's connect","Start a conversation with our team."]]},
+{id:"custom",name:"Other Business",icon:"＋",title:"Your business deserves a great website.",eyebrow:"MADE AROUND YOUR IDEAS",desc:"Whatever you do, we'll help you present your business clearly and professionally online.",action:"Explore what is possible",brandLabel:"MADE FOR YOUR BUSINESS",art:"✦",cards:[["✦","Show what you do","Make your services easy to understand."],["◎","Build trust","Give visitors a reason to choose you."],["↗","Get enquiries","Make it easy to get in touch."]]}
+];
+const $=id=>document.getElementById(id);let selected=categories[0],device="desktop";const categoryRoot=$("categories");
+function safeText(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function businessName(){return $("business-name").value.trim()||"Your Business";}
+function hero(n,x){return '<section class="brand-hero"><div class="brand-hero-copy"><div class="demo-kicker">'+safeText(x.eyebrow)+'</div><div class="brand-name-display">'+safeText(n)+'</div><div class="brand-tagline">'+safeText(x.brandLabel)+'</div><p class="brand-support">'+safeText(x.desc)+'</p><span class="demo-button">'+safeText(x.action)+' ↗</span></div><div class="brand-hero-art" aria-hidden="true"><span>'+x.art+'</span></div></section>';}
+function title(t){return '<section class="demo-section"><h3 class="demo-section-title">'+safeText(t)+'</h3>';}
+function cardGrid(x){return '<div class="demo-cards">'+x.cards.map(([i,t,d])=>'<article class="demo-card"><div class="demo-card-art">'+i+'</div><div class="demo-card-copy"><b>'+safeText(t)+'</b><span>'+safeText(d)+'</span></div></article>').join("")+'</div></section>';}
+function hotel(n,x){return '<div class="hotel-layout">'+hero(n,x)+'<div class="hotel-booking"><div><span>CHECK IN</span><b>Choose a date</b></div><div><span>CHECK OUT</span><b>Choose a date</b></div><div><span>GUESTS</span><b>1–2 guests</b></div><span class="demo-button">Explore ↗</span></div>'+title("Find your perfect stay")+'<div class="hotel-rooms"><div class="hotel-room"><div class="hotel-room-art">🛌</div><div><b>Deluxe Room</b><p class="demo-description">A comfortable retreat with thoughtful details.</p></div></div><div class="hotel-room"><div class="hotel-room-art">🌅</div><div><b>Premium Suite</b><p class="demo-description">More space for a memorable stay.</p></div></div></div></section></div>';}
+function restaurant(n,x){return '<div class="restaurant-layout">'+hero(n,x)+title("A menu made for good moments")+'<div class="menu-grid">'+x.cards.map(([i,t,d])=>'<div class="menu-item"><span class="menu-icon">'+i+'</span><div><b>'+safeText(t)+'</b><small>'+safeText(d)+'</small></div></div>').join("")+'</div></section></div>';}
+function store(n,x){return '<div class="store-layout">'+hero(n,x)+title("Shop our highlights")+'<div class="product-grid">'+[["⌚","Everyday Essential","₹1,499"],["🎧","Featured Pick","₹2,299"],["🎁","Customer Favourite","₹899"]].map(([i,t,p])=>'<article class="product-card"><div class="product-art">'+i+'</div><div class="product-info"><b>'+t+'</b><small>Explore product details</small><span class="product-price">'+p+'</span></div></article>').join("")+'</div></section></div>';}
+function clothing(n,x){return '<div class="clothing-layout">'+hero(n,x)+title("The season, styled your way")+'<div class="fashion-grid"><div class="fashion-tile">🧥</div><div class="fashion-tile">👗</div><div class="fashion-tile">👟</div></div></section></div>';}
+function salon(n,x){return '<div class="salon-layout">'+hero(n,x)+title("A little care goes a long way")+'<div class="salon-grid">'+x.cards.map(([i,t])=>'<div class="salon-service"><span>'+i+'</span><b>'+safeText(t)+'</b></div>').join("")+'</div></section></div>';}
+function gym(n,x){return '<div class="gym-layout">'+hero(n,x)+title("Progress is built one day at a time")+'<div class="gym-stats"><div class="gym-stat"><b>01</b><span>TRAIN WITH PURPOSE</span></div><div class="gym-stat"><b>02</b><span>BUILD CONSISTENCY</span></div><div class="gym-stat"><b>03</b><span>KEEP PROGRESSING</span></div></div>'+title("Find your training")+cardGrid(x)+'</div>';}
+function realestate(n,x){return '<div class="realestate-layout">'+hero(n,x)+'<div class="property-search"><div><span>PROPERTY TYPE</span><b>Any property</b></div><div><span>LOCATION</span><b>Choose area</b></div><div><span>BUDGET</span><b>Set budget</b></div><span class="demo-button">Search ↗</span></div>'+title("Featured properties")+'<div class="property-grid">'+[["🏡","Contemporary Family Home","3 Beds · 2 Baths"],["🏢","Modern City Apartment","2 Beds · 2 Baths"]].map(([i,t,d])=>'<article class="property-card"><div class="property-art">'+i+'</div><div><b>'+t+'</b><small>'+d+'</small></div></article>').join("")+'</div></section></div>';}
+function portfolio(n,x){return '<div class="portfolio-layout">'+hero(n,x)+title("A selection of recent work")+'<div class="portfolio-grid"><div class="portfolio-tile">✳</div><div class="portfolio-tile">◈</div><div class="portfolio-tile">▧</div><div class="portfolio-tile">✦</div></div></section></div>';}
+function education(n,x){return '<div class="education-layout">'+hero(n,x)+title("Explore learning pathways")+'<div class="course-list">'+x.cards.map(([i,t,d])=>'<div class="course-row"><span class="course-icon">'+i+'</span><div><b>'+safeText(t)+'</b><small>'+safeText(d)+'</small></div></div>').join("")+'</div></section></div>';}
+function travel(n,x){return '<div class="travel-layout">'+hero(n,x)+title("Find your kind of escape")+'<div class="destination-grid"><div class="destination">🏝️<b>Island escapes</b><small>Explore the coast</small></div><div class="destination">🏔️<b>Mountain breaks</b><small>Find your altitude</small></div><div class="destination">🏙️<b>City discoveries</b><small>See somewhere new</small></div></div></section></div>';}
+function corporate(n,x){return '<div class="corporate-layout">'+hero(n,x)+title("A partner for what comes next")+'<div class="corporate-stats"><div class="corporate-stat"><b>01</b><span>EXPERIENCE & EXPERTISE</span></div><div class="corporate-stat"><b>02</b><span>THOUGHTFUL SOLUTIONS</span></div><div class="corporate-stat"><b>03</b><span>LONG-TERM PARTNERSHIP</span></div></div>'+title("How we help")+cardGrid(x)+'</div>';}
+function custom(n,x){return '<div class="custom-layout">'+hero(n,x)+title("A website shaped around your business")+cardGrid(x)+'</div>';}
+const layouts={hotel,restaurant,store,clothing,salon,gym,realestate,portfolio,education,travel,corporate,custom};
+function renderCategories(){categoryRoot.innerHTML="";categories.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="category";b.setAttribute("aria-pressed",String(item.id===selected.id));b.innerHTML='<span class="category-icon" aria-hidden="true">'+item.icon+'</span><span class="category-name">'+item.name+'</span>';b.addEventListener("click",()=>{selected=item;renderCategories();renderPreview(true);});categoryRoot.append(b);});$("category-count").textContent=String(categories.indexOf(selected)+1).padStart(2,"0")+" / "+String(categories.length).padStart(2,"0");}
+function renderPreview(animate=false){const n=businessName();$("demo").innerHTML=layouts[selected.id](n,selected)+'<footer class="demo-footer"><span>'+safeText(n)+'</span><span>Concept design · MK Technologies</span></footer>';$("demo").className="demo"+(device==="mobile"?" demo-mobile":"");$("demo").style.setProperty("--demo-accent",selected.id==="gym"?"#83c66a":selected.id==="salon"?"#9666a2":"#176fd1");$("demo").style.setProperty("--demo-highlight",selected.id==="gym"?"#c3ef9c":"#c7e5ff");$("address").textContent=(n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"your-business")+".com";$("preview-type").textContent=selected.name+" website concept";$("whatsapp").href="https://wa.me/917041581169?text="+encodeURIComponent("Hi MK Tech! I'd like to discuss a website for "+n+" ("+selected.name+"). Can you help me create something like this preview?");if(animate){$("demo").classList.remove("fade-in");void $("demo").offsetWidth;$("demo").classList.add("fade-in");}}
+function setDevice(next){device=next;$("browser").classList.toggle("mobile",device==="mobile");$("desktop-btn").setAttribute("aria-pressed",String(device==="desktop"));$("mobile-btn").setAttribute("aria-pressed",String(device==="mobile"));$("demo").classList.toggle("demo-mobile",device==="mobile");}
+$("desktop-btn").addEventListener("click",()=>setDevice("desktop"));$("mobile-btn").addEventListener("click",()=>setDevice("mobile"));$("business-name").addEventListener("input",()=>renderPreview(false));$("year").textContent=new Date().getFullYear();renderCategories();renderPreview();setDevice("desktop");
 
-    function safeText(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
-    function businessName(){return $("business-name").value.trim() || "Your Business";}
-    function renderCategories(){
-      categoryRoot.innerHTML = "";
-      categories.forEach((item,index)=>{
-        const button=document.createElement("button");
-        button.type="button";button.className="category";button.setAttribute("aria-pressed",String(item.id===selected.id));
-        button.innerHTML='<span class="category-icon" aria-hidden="true">'+item.icon+'</span><span class="category-name">'+item.name+'</span>';
-        button.addEventListener("click",()=>{selected=item;renderCategories();renderPreview(true);});
-        categoryRoot.append(button);
-      });
-      $("category-count").textContent=String(categories.findIndex(x=>x.id===selected.id)+1).padStart(2,"0")+" / "+String(categories.length).padStart(2,"0");
-    }
-    function renderPreview(animate=false){
-      const name=businessName();
-      const [hero,accent,art,art2]=selected.colors;
-      const cards=selected.cards.map(([icon,title,desc])=>'<article class="demo-card"><div class="demo-card-art">'+icon+'</div><div class="demo-card-copy"><b>'+safeText(title)+'</b><span>'+safeText(desc)+'</span></div></article>').join("");
-      $("demo").innerHTML=
-        '<div class="demo-nav"><div class="demo-brand">'+safeText(name)+'</div><div class="demo-nav-links"><span>Home</span><span>About</span><span>Services</span><span>Contact</span></div><span class="demo-nav-cta">'+safeText(selected.action)+'</span></div>'+
-        '<section class="demo-hero"><div class="demo-hero-content"><div class="demo-eyebrow">'+safeText(selected.eyebrow)+'</div><h2 class="demo-title">'+safeText(selected.title)+'</h2><p class="demo-description">'+safeText(selected.desc)+'</p><span class="demo-action">'+safeText(selected.action)+' &nbsp; ↗</span></div></section>'+
-        '<section class="demo-section"><div class="demo-section-head"><h3>'+safeText(selected.section)+'</h3><span>DISCOVER MORE ↗</span></div><div class="demo-cards">'+cards+'</div></section>'+
-        '<footer class="demo-footer"><span>'+safeText(name)+'</span><span>Designed to make an impression.</span></footer>';
-      $("demo").style.setProperty("--demo-hero",hero);
-      $("demo").style.setProperty("--demo-accent",accent);
-      $("demo").style.setProperty("--demo-art",art);
-      $("demo").style.setProperty("--demo-art2",art2);
-      $("address").textContent=(name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"your-business")+".com";
-      $("preview-type").textContent=selected.name+" website concept";
-      const message="Hi MK Tech! I'd like to discuss a website for "+name+" ("+selected.name+"). Can you help me create something like this preview?";
-      $("whatsapp").href="https://wa.me/917041581169?text="+encodeURIComponent(message);
-      if(animate){$("demo").classList.remove("fade-in");void $("demo").offsetWidth;$("demo").classList.add("fade-in");}
-    }
-    function setDevice(next){
-      device=next;$("browser").classList.toggle("mobile",device==="mobile");
-      $("desktop-btn").setAttribute("aria-pressed",String(device==="desktop"));
-      $("mobile-btn").setAttribute("aria-pressed",String(device==="mobile"));
-    }
-    $("desktop-btn").addEventListener("click",()=>setDevice("desktop"));
-    $("mobile-btn").addEventListener("click",()=>setDevice("mobile"));
-    $("business-name").addEventListener("input",()=>renderPreview(false));
-    $("year").textContent=new Date().getFullYear();
-    renderCategories();renderPreview();setDevice("desktop");
   </script>
 </body>
 </html>
