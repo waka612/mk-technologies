@@ -1,91 +1,236 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MK Tech: see your business online</title>
-<meta name="claude:search" content="An interactive website hero for MK Tech. A visitor types a business name and picks a business type, and a laptop and phone preview a website for it. A button opens WhatsApp with those details.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#eef0ff;--ink:#14163d;--card:#fff;--line:#c9cdf0;--hi:#3d35e8;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1030;--ink:#f1f2ff;--card:#1c1e4a;--line:#383b78;--hi:#8f89ff;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0f1030;--ink:#f1f2ff;--card:#1c1e4a;--line:#383b78;--hi:#8f89ff;color-scheme:dark}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
-main{max-width:1100px;margin:auto;padding:28px 16px 40px;display:grid;gap:36px;align-items:center}
-@media(min-width:880px){main{grid-template-columns:5fr 7fr;min-height:100vh}}
-h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;font-weight:800;letter-spacing:-.02em}
-label{display:block;margin:22px 0 6px}
-input{width:100%;font-family:inherit;font-size:1.4rem;font-weight:800;padding:14px;border:2px solid var(--hi);border-radius:12px;background:var(--card);color:var(--ink)}
-.types{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
-button{font:inherit;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-a.cta{display:block;text-align:center;text-decoration:none;font-weight:800;background:#1fbf63;color:#06210f;padding:15px;border-radius:12px}
-:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
-.stage{position:relative;padding:0 0 34px}
-.laptop{width:92%;border:8px solid #111229;border-radius:14px 14px 0 0;aspect-ratio:16/10;overflow:hidden;box-shadow:0 30px 60px -20px #14163d88}
-.base{width:100%;height:14px;background:#9598bd;border-radius:0 0 18px 18px;margin-left:-4%;position:relative;left:4%}
-.phone{position:absolute;right:0;bottom:0;width:26%;aspect-ratio:9/18;border:6px solid #111229;border-radius:22px;overflow:hidden;box-shadow:0 20px 40px -10px #000a}
-.site{height:100%;display:flex;flex-direction:column;background:#fff;color:#1d1a17;container-type:inline-size;font-size:13px}
-.site>div{font-size:max(7px,2.6cqw)}
-.nav{display:flex;justify-content:space-between;gap:8px;padding:3cqw 4cqw;font-weight:800;white-space:nowrap;overflow:hidden}
-.nav span:last-child{font-weight:400;opacity:.6}
-.hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4cqw;background:var(--c);color:#fff;position:relative;overflow:hidden}
-.hero i{position:absolute;right:-12cqw;top:-8cqw;font-style:normal;font-size:44cqw;opacity:.3;rotate:12deg}
-.hero b{font-size:8.5cqw;line-height:1.05;overflow-wrap:anywhere;position:relative}
-.hero em{font-style:normal;background:#fff;color:var(--c);font-weight:800;border-radius:99px;padding:1cqw 3cqw;margin-top:3cqw;align-self:start;position:relative}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;padding:3cqw}
-.cards div{background:#f1eeea;border-radius:2cqw;padding:2cqw;text-align:center}
-.cards s{display:block;text-decoration:none;font-size:7cqw}
-.phone .cards{grid-template-columns:1fr}
-.phone .hero b{font-size:14cqw}
-.phone .site>div{font-size:7cqw}
-.phone .cards s{display:inline;font-size:10cqw;margin-right:3cqw}
-.build .site>div{animation:drop .5s both}
-.build .site>div:nth-child(2){animation-delay:.15s}
-.build .site>div:nth-child(3){animation-delay:.3s}
-@keyframes drop{from{opacity:0;transform:translateY(-30px) scale(.9)}}
-@media(prefers-reduced-motion:reduce){.build .site>div{animation:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070d">
+  <meta name="description" content="Explore interactive website concepts for your business with MK Technologies. Choose a business type and preview your website.">
+  <title>Website Preview Studio | MK Technologies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#05070d;--panel:rgba(14,19,30,.68);--panel-strong:rgba(16,23,37,.9);--line:rgba(180,205,235,.15);--line-bright:rgba(128,177,255,.32);--text:#f4f7fc;--muted:#91a0b6;--blue:#087bff;--blue-bright:#4ca1ff;--silver:#c6d5e9;--radius:24px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 72% 8%,rgba(8,123,255,.19),transparent 35%),radial-gradient(ellipse at 12% 45%,rgba(31,83,151,.15),transparent 38%),linear-gradient(145deg,#05070d 0%,#080d17 52%,#05070d 100%)}
+    body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(140,180,230,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,230,.055) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+    button,input,a{font:inherit}
+    a{color:inherit}
+    button{color:inherit}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue-bright);outline-offset:4px}
+    .shell{width:min(1440px,100%);margin:auto;padding:0 clamp(18px,4vw,58px) 70px}
+    .topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(198,213,233,.1)}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .brand-mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font:700 14px "Space Grotesk";letter-spacing:-1px;color:#eaf4ff;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(8,123,255,.12));border:1px solid rgba(198,213,233,.35);box-shadow:inset 0 1px 1px #fff5,0 0 25px #087bff35}
+    .brand-name{font:700 15px "Space Grotesk";letter-spacing:.04em}
+    .brand-name span{color:var(--blue-bright)}
+    .top-links{display:flex;align-items:center;gap:22px;color:var(--muted);font-size:13px}
+    .top-links a{text-decoration:none;transition:color .2s}
+    .top-links a:hover{color:white}
+    .top-cta{padding:10px 16px;border:1px solid var(--line-bright);border-radius:999px;background:rgba(8,123,255,.1);color:#dcecff!important}
+    .intro{padding:66px 0 35px;text-align:center;max-width:850px;margin:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid rgba(91,157,255,.25);border-radius:999px;background:rgba(8,123,255,.08);font:11px "DM Mono",monospace;letter-spacing:.16em;color:#9bcaff;text-transform:uppercase}
+    .eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:#4ca1ff;box-shadow:0 0 12px #4ca1ff}
+    h1{font:600 clamp(38px,6.2vw,72px)/1.02 "Space Grotesk",sans-serif;letter-spacing:-.065em;margin:22px 0 16px;background:linear-gradient(115deg,#fff 20%,#c6d5e9 55%,#6caeff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .intro p{max-width:620px;margin:0 auto;color:var(--muted);font-size:clamp(14px,1.7vw,17px)}
+    .studio{display:grid;grid-template-columns:minmax(270px,.78fr) minmax(0,1.55fr);gap:22px;align-items:stretch;margin-top:30px}
+    .glass{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 38%,rgba(8,123,255,.035));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 25px 80px rgba(0,0,0,.24);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:var(--radius)}
+    .controls{padding:24px;min-width:0}
+    .section-kicker{font:10px "DM Mono",monospace;color:#7f9bbb;letter-spacing:.17em;text-transform:uppercase}
+    .controls h2{font:600 23px/1.15 "Space Grotesk";letter-spacing:-.04em;margin:10px 0 7px}
+    .subcopy{color:var(--muted);font-size:13px;margin:0 0 22px}
+    .field-label{display:block;color:#dce7f5;font-size:12px;font-weight:600;margin:0 0 8px}
+    .business-input{width:100%;height:48px;padding:0 14px;border:1px solid rgba(160,190,225,.2);border-radius:13px;background:rgba(2,7,15,.55);color:white;outline:none;transition:border .2s,box-shadow .2s}
+    .business-input::placeholder{color:#64758d}
+    .business-input:focus{border-color:#398fff;box-shadow:0 0 0 3px #087bff22}
+    .category-heading{display:flex;justify-content:space-between;align-items:center;margin:24px 0 11px}
+    .category-heading span:last-child{font:10px "DM Mono";color:#6e8099}
+    .categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .category{display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 10px;text-align:left;border-radius:13px;border:1px solid rgba(160,190,225,.13);background:rgba(255,255,255,.025);color:#b9c6d8;cursor:pointer;transition:transform .22s,border-color .22s,background .22s,color .22s,box-shadow .22s}
+    .category:hover{transform:translateY(-2px);border-color:rgba(96,164,255,.42);color:white;background:rgba(8,123,255,.08)}
+    .category[aria-pressed=true]{color:white;border-color:rgba(75,157,255,.72);background:linear-gradient(135deg,rgba(8,123,255,.2),rgba(8,123,255,.06));box-shadow:inset 0 0 22px rgba(8,123,255,.09),0 0 22px rgba(8,123,255,.08)}
+    .category-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.07);font-size:15px;flex:none}
+    .category-name{font-size:12px;font-weight:600}
+    .hint{display:flex;gap:9px;align-items:flex-start;margin:18px 0 0;color:#8292a8;font-size:11px;line-height:1.5}
+    .hint b{color:#a8cfff;font-weight:600}
+    .preview-panel{padding:18px;min-width:0;display:flex;flex-direction:column;gap:15px}
+    .preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .live-label{display:flex;align-items:center;gap:8px;font:10px "DM Mono";letter-spacing:.13em;color:#aabbd0;text-transform:uppercase}
+    .live-dot{width:7px;height:7px;border-radius:50%;background:#48d69a;box-shadow:0 0 12px #48d69a}
+    .device-switch{display:flex;gap:4px;padding:4px;border:1px solid rgba(160,190,225,.15);border-radius:999px;background:rgba(0,0,0,.25)}
+    .device-btn{display:flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:8px 12px;background:transparent;color:#8495ac;font-size:11px;cursor:pointer;transition:all .2s}
+    .device-btn[aria-pressed=true]{background:rgba(8,123,255,.2);color:#eaf4ff;box-shadow:inset 0 0 0 1px rgba(95,164,255,.24)}
+    .device-icon{font-size:13px}
+    .stage{flex:1;min-height:520px;display:grid;place-items:center;overflow:hidden;padding:18px;border:1px solid rgba(145,180,220,.1);border-radius:18px;background:radial-gradient(ellipse at 50% 40%,rgba(30,75,130,.2),transparent 65%),rgba(0,0,0,.17)}
+    .browser{width:100%;height:100%;min-height:480px;overflow:hidden;border-radius:13px;background:#e9edf3;color:#172131;box-shadow:0 20px 55px #0008;transition:width .45s cubic-bezier(.2,.8,.2,1),height .45s,border-radius .3s}
+    .browser.mobile{width:min(310px,100%);height:520px;min-height:520px;border:7px solid #111a28;border-radius:31px;box-shadow:0 0 0 1px #73849a,0 22px 65px #000b}
+    .browser-bar{height:34px;background:#dce2eb;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid #cbd3df}
+    .browser-dot{width:7px;height:7px;border-radius:50%;background:#a7b2c2}
+    .address{height:19px;flex:1;max-width:260px;margin:auto;border-radius:5px;background:#eef1f6;color:#78869a;text-align:center;font:9px/19px "DM Mono"}
+    .demo{height:calc(100% - 34px);min-height:446px;overflow:auto;background:var(--demo-bg,#f3f5f8);color:var(--demo-ink,#172131);font-family:Inter,sans-serif;scrollbar-width:thin}
+    .demo-nav{height:58px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--demo-nav,#fff);color:var(--demo-ink,#172131);border-bottom:1px solid rgba(20,35,55,.08)}
+    .demo-brand{font:800 13px "Space Grotesk";letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+    .demo-nav-links{display:flex;gap:15px;font-size:9px;color:var(--demo-muted,#69778a);white-space:nowrap}
+    .demo-nav-cta{padding:8px 12px;border-radius:99px;background:var(--demo-accent,#1269dc);color:white;font-size:9px;font-weight:700;white-space:nowrap}
+    .demo-hero{position:relative;min-height:260px;padding:40px 7%;display:flex;align-items:center;overflow:hidden;background:var(--demo-hero,#142d4b);color:white}
+    .demo-hero:after{content:"";position:absolute;width:280px;height:280px;right:4%;top:5%;border-radius:50%;border:1px solid rgba(255,255,255,.17);box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+    .demo-hero-content{position:relative;z-index:1;max-width:530px}
+    .demo-eyebrow{font:9px "DM Mono";letter-spacing:.16em;text-transform:uppercase;color:var(--demo-highlight,#b7d7ff)}
+    .demo-title{font:700 clamp(27px,4vw,49px)/1.02 "Space Grotesk";letter-spacing:-.06em;margin:13px 0;max-width:600px}
+    .demo-description{font-size:11px;line-height:1.7;color:rgba(255,255,255,.76);max-width:390px}
+    .demo-action{display:inline-block;margin-top:20px;padding:10px 15px;border-radius:4px;background:var(--demo-accent,#1269dc);color:white;font-size:10px;font-weight:700}
+    .demo-section{padding:25px 5% 30px}
+    .demo-section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:16px}
+    .demo-section-head h3{margin:0;font:700 19px "Space Grotesk";letter-spacing:-.05em}
+    .demo-section-head span{font-size:9px;color:var(--demo-muted,#69778a)}
+    .demo-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+    .demo-card{overflow:hidden;border-radius:8px;background:var(--demo-card,#fff);border:1px solid rgba(20,35,55,.08)}
+    .demo-card-art{height:78px;display:grid;place-items:center;background:linear-gradient(135deg,var(--demo-art,#d9e8f7),var(--demo-art2,#a9c7e7));font-size:30px}
+    .demo-card-copy{padding:10px}
+    .demo-card-copy b{display:block;font:700 10px "Space Grotesk";margin-bottom:4px}
+    .demo-card-copy span{display:block;font-size:8px;line-height:1.45;color:var(--demo-muted,#69778a)}
+    .demo-footer{padding:17px 5%;background:#101b2a;color:#c5d2e3;font-size:9px;display:flex;justify-content:space-between;gap:12px}
+    .preview-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .preview-note{font-size:11px;color:#7f91a8}
+    .preview-note strong{color:#c3d9f5;font-weight:600}
+    .whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:999px;text-decoration:none;background:linear-gradient(110deg,#087bff,#1762cf);color:white;font-size:12px;font-weight:700;box-shadow:0 8px 28px rgba(8,123,255,.25);transition:transform .2s,box-shadow .2s}
+    .whatsapp:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(8,123,255,.38)}
+    .bottom{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:28px;padding-top:20px;border-top:1px solid rgba(198,213,233,.1);color:#718198;font:10px "DM Mono";letter-spacing:.07em}
+    .bottom a{color:#9fcaff;text-decoration:none}
+    .fade-in{animation:appear .38s ease both}
+    @keyframes appear{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:900px){.studio{grid-template-columns:1fr}.controls{order:0}.preview-panel{order:1}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.stage{min-height:500px}}
+    @media(max-width:600px){.shell{padding-inline:14px;padding-bottom:38px}.topbar{height:68px}.top-links{gap:12px}.top-links a:not(.top-cta){display:none}.top-cta{padding:8px 12px}.intro{padding:48px 0 24px}.intro h1{font-size:clamp(38px,12vw,55px)}.studio{margin-top:20px;gap:13px}.controls{padding:18px}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.preview-panel{padding:12px}.stage{min-height:470px;padding:9px}.browser{min-height:440px}.browser.mobile{height:500px;min-height:500px}.demo{min-height:406px}.demo-hero{min-height:225px;padding:28px 6%}.demo-title{font-size:29px}.demo-cards{gap:7px}.demo-card-art{height:58px;font-size:23px}.demo-card-copy{padding:7px}.demo-card-copy b{font-size:9px}.demo-nav-links{gap:7px;font-size:8px}.demo-nav-cta{padding:7px 9px}.preview-footer{align-items:stretch;flex-direction:column}.whatsapp{width:100%}.bottom{flex-direction:column;align-items:flex-start;line-height:1.7}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
 </head>
 <body>
-<main>
-<section>
-<p style="margin-bottom:18px"><a href="/" style="color:var(--hi)">Back to MK Tech</a></p>
-<h1>What’s your business called?</h1>
-<label for="name">Type it and watch your website appear</label>
-<input id="name" maxlength="30" placeholder="Patel Sweets" autocomplete="off">
-<div class="types" id="types" role="group" aria-label="Business type"></div>
-<a class="cta" id="cta" target="_blank" rel="noopener">Make this real on WhatsApp</a>
-</section>
-<div class="stage" id="stage" aria-hidden="true">
-<div class="laptop"></div><div class="base"></div><div class="phone"></div>
-</div>
-</main>
-<script>
-const T={
-'Sweet shop':['#c2410c','🍬','Fresh sweets, made daily','Order now',[['🍮','Mithai'],['🥨','Farsan'],['🎁','Gift boxes']]],
-'Restaurant':['#9f1239','🍛','Good food, warm welcome','See the menu',[['🥘','Thali'],['🫓','Tandoor'],['🥤','Drinks']]],
-'Hotel':['#155e75','🏨','Stay comfortably','Check rooms',[['🛏️','Rooms'],['🍳','Breakfast'],['📍','Location']]],
-'Salon':['#7e22ce','✂️','Look your best','Book a visit',[['💇','Haircuts'],['💆','Spa'],['💄','Makeup']]],
-'Shop':['#166534','🛍️','Everything you need, nearby','Browse products',[['✨','New'],['⭐','Popular'],['🏷️','Offers']]]};
-const $=id=>document.getElementById(id),input=$('name'),screens=[...document.querySelectorAll('.laptop,.phone')];
-let type='Sweet shop';
-function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
-function render(animate){const name=input.value.trim()||'Patel Sweets',[c,icon,line,action,items]=T[type];
- for(const s of screens){const site=el('div','site');site.style.setProperty('--c',c);
-  const nav=el('div','nav');nav.append(el('span','',name),el('span','','Contact'));
-  const hero=el('div','hero');hero.append(el('i','',icon),el('b','',name),el('span','',line),el('em','',action));
-  const cards=el('div','cards');for(const [i,n] of items){const d=el('div','',n);d.prepend(el('s','',i));cards.append(d)}
-  site.append(nav,hero,cards);s.replaceChildren(site)}
- if(animate){const st=$('stage');st.classList.remove('build');void st.offsetWidth;st.classList.add('build')}
- const msg=input.value.trim()?`Hi MK Tech, I want a website for ${input.value.trim()} (${type}).`:`Hi MK Tech, I want a website for my ${type.toLowerCase()}.`;
- $('cta').href='https://wa.me/917041581169?text='+encodeURIComponent(msg)}
-for(const n in T){const b=el('button','',n);b.type='button';b.setAttribute('aria-pressed',n===type);
- b.onclick=()=>{type=n;for(const o of $('types').children)o.setAttribute('aria-pressed',o===b);render(true)};$('types').append(b)}
-let timer;
-input.oninput=()=>{const first=input.value.length===1;render(first);clearTimeout(timer);timer=setTimeout(()=>render(true),700)};
-render(true);
-</script>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="MK Technologies home">
+        <span class="brand-mark">MK</span>
+        <span class="brand-name">MK <span>TECHNOLOGIES</span></span>
+      </a>
+      <nav class="top-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/#work">Our work</a>
+        <a class="top-cta" href="/#contact">Start a project ↗</a>
+      </nav>
+    </header>
+
+    <section class="intro">
+      <span class="eyebrow">Interactive website preview studio</span>
+      <h1>Your business.<br>Reimagined online.</h1>
+      <p>Choose your business type, add your name, and explore a website concept made to fit your industry. This is just a glimpse of what we can create together.</p>
+    </section>
+
+    <main class="studio">
+      <section class="controls glass" aria-labelledby="builder-title">
+        <div class="section-kicker">01 / Make it yours</div>
+        <h2 id="builder-title">Start with your business</h2>
+        <p class="subcopy">A few details are all we need to shape your preview.</p>
+        <label class="field-label" for="business-name">Your business name</label>
+        <input class="business-input" id="business-name" type="text" maxlength="38" placeholder="e.g. The Grand Hotel" autocomplete="organization">
+        <div class="category-heading">
+          <label class="field-label" style="margin:0">Choose a category</label>
+          <span id="category-count">01 / 12</span>
+        </div>
+        <div class="categories" id="categories" role="group" aria-label="Choose your business category"></div>
+        <p class="hint"><span>✦</span><span><b>Explore freely.</b> Every category has its own sample layout, colours and content. Your final website can be tailored to your brand.</span></p>
+      </section>
+
+      <section class="preview-panel glass" aria-label="Interactive website preview">
+        <div class="preview-toolbar">
+          <div class="live-label"><span class="live-dot"></span> Live concept preview</div>
+          <div class="device-switch" role="group" aria-label="Preview device">
+            <button class="device-btn" id="desktop-btn" type="button" aria-pressed="true"><span class="device-icon">▱</span> Desktop</button>
+            <button class="device-btn" id="mobile-btn" type="button" aria-pressed="false"><span class="device-icon">▯</span> Mobile</button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="browser" id="browser">
+            <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><div class="address" id="address">your-business.com</div></div>
+            <div class="demo" id="demo" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="preview-footer">
+          <span class="preview-note"><strong id="preview-type">Hotel website concept</strong> · Illustrative design preview</span>
+          <a class="whatsapp" id="whatsapp" href="https://wa.me/917041581169" target="_blank" rel="noopener">Let's build yours <span>↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <span>© <span id="year"></span> MK TECHNOLOGIES · BHARUCH, INDIA</span>
+      <a href="/">Back to MK Tech ↗</a>
+    </footer>
+  </div>
+
+  <script>
+    const categories = [
+      {id:"hotel",name:"Hotel",icon:"⌂",title:"A stay worth remembering.",eyebrow:"WELCOME TO YOUR NEXT GETAWAY",desc:"Thoughtful hospitality, beautiful spaces and everything you need for a comfortable stay.",action:"Explore rooms",section:"Discover your stay",cards:[["🛏️","Comfortable rooms","Relax in thoughtfully designed spaces."],["🍽️","Dining experience","Enjoy fresh flavours and warm service."],["✨","Guest services","Everything you need, all in one place."]],colors:["#102d40","#1c6177","#d7edf0","#f3f8f8"]},
+      {id:"restaurant",name:"Restaurant / Café",icon:"♨",title:"Good food. Great moments.",eyebrow:"FRESH FROM OUR KITCHEN",desc:"A welcoming place for memorable meals, signature flavours and time well spent.",action:"View our menu",section:"Made to be enjoyed",cards:[["🍲","Signature dishes","Discover the flavours everyone loves."],["🥗","Fresh ingredients","Quality ingredients in every serving."],["☕","Coffee & more","A little something for every mood."]],colors:["#351b20","#9a4734","#f2d8c8","#fff6ef"]},
+      {id:"store",name:"Online Store",icon:"◇",title:"Find your next favourite.",eyebrow:"THE COLLECTION IS HERE",desc:"Explore a curated collection, discover new arrivals and shop with confidence.",action:"Explore collection",section:"Shop the highlights",cards:[["✦","New arrivals","Fresh finds, just added."],["◈","Customer favourites","The pieces people love most."],["▣","Special offers","Something special, for a limited time."]],colors:["#172333","#315c78","#d8e6f2","#f5f7fa"]},
+      {id:"clothing",name:"Clothing Store",icon:"✧",title:"Style that speaks you.",eyebrow:"THE NEW SEASON EDIT",desc:"Discover pieces made to fit your style, from everyday essentials to standout looks.",action:"Explore collection",section:"The latest edit",cards:[["👕","Everyday wear","Comfort meets effortless style."],["🧥","New season","Fresh looks for every occasion."],["👟","Accessories","Complete the look your way."]],colors:["#25201d","#766052","#eadfd3","#faf7f2"]},
+      {id:"salon",name:"Salon & Spa",icon:"✂",title:"Your time. Your glow.",eyebrow:"A MOMENT JUST FOR YOU",desc:"Expert care, thoughtful treatments and a space to feel refreshed and renewed.",action:"Explore services",section:"Our signature services",cards:[["✂️","Hair studio","Cuts and styling made for you."],["💆","Skin & spa","A little time to reset and recharge."],["💅","Beauty care","The finishing touches you love."]],colors:["#33213b","#895e91","#ead8ed","#fbf6fc"]},
+      {id:"gym",name:"Gym & Fitness",icon:"↗",title:"Stronger starts here.",eyebrow:"YOUR NEXT CHAPTER STARTS NOW",desc:"Train with purpose, build consistency and find the support to keep moving forward.",action:"Explore membership",section:"Find your training",cards:[["🏋️","Strength training","Build confidence one session at a time."],["🧘","Group sessions","Move, learn and grow together."],["⚡","Personal coaching","Guidance that keeps you on track."]],colors:["#151f25","#45634f","#d4e5d8","#f4f8f4"]},
+      {id:"realestate",name:"Real Estate",icon:"⌂",title:"Find a place to call home.",eyebrow:"PROPERTY, MADE PERSONAL",desc:"Explore spaces, discover neighbourhoods and take the next step with confidence.",action:"Explore properties",section:"Featured properties",cards:[["🏡","Family homes","Spaces for the life you imagine."],["🏢","Modern apartments","Comfort and convenience, connected."],["📍","Prime locations","Find the right place to begin."]],colors:["#1a2b3c","#4c718e","#dce8f1","#f6f8fa"]},
+      {id:"portfolio",name:"Portfolio",icon:"▤",title:"Ideas made visible.",eyebrow:"SELECTED WORK & CREATIVE THINKING",desc:"A focused space to showcase your work, tell your story and make a lasting impression.",action:"View selected work",section:"A few highlights",cards:[["✳","Featured project","A closer look at the process."],["◫","Creative direction","Thoughtful ideas, carefully made."],["↗","Let's collaborate","Have something in mind? Let's talk."]],colors:["#171c2d","#4b5caa","#dce1fa","#f7f8ff"]},
+      {id:"education",name:"Coaching / Institute",icon:"▣",title:"Learn today. Lead tomorrow.",eyebrow:"YOUR JOURNEY STARTS HERE",desc:"Discover courses, meet your mentors and take the next step towards your goals.",action:"Explore courses",section:"Explore our programmes",cards:[["📘","Expert-led learning","Learn with clear guidance and support."],["🎓","Career-focused courses","Build skills for what comes next."],["🗓️","Flexible batches","Find a schedule that works for you."]],colors:["#142b46","#2865a2","#d8e8f8","#f4f8fd"]},
+      {id:"travel",name:"Travel & Tourism",icon:"✈",title:"The world is waiting.",eyebrow:"PLAN YOUR NEXT ESCAPE",desc:"Find inspiration, explore destinations and make your next journey unforgettable.",action:"Explore destinations",section:"Where will you go?",cards:[["🏝️","Beach escapes","Slow down beside the sea."],["🏔️","Mountain trails","Find a fresh perspective."],["🗺️","Custom journeys","A trip shaped around you."]],colors:["#12364a","#287e91","#d3edf0","#f4fbfb"]},
+      {id:"corporate",name:"Corporate Business",icon:"▥",title:"Built on trust. Ready for what's next.",eyebrow:"YOUR PARTNER IN PROGRESS",desc:"Clear solutions, reliable expertise and a team focused on moving your business forward.",action:"Discover our services",section:"What we bring",cards:[["◈","Our expertise","Experience that makes a difference."],["◎","Our approach","Practical thinking, clear outcomes."],["↗","Let's connect","Start a conversation with our team."]],colors:["#17253a","#345d91","#dbe7f6","#f6f8fc"]},
+      {id:"custom",name:"Other Business",icon:"＋",title:"Your business deserves a great website.",eyebrow:"MADE AROUND YOUR IDEAS",desc:"Whatever you do, we'll help you present your business clearly and professionally online.",action:"Tell us your idea",section:"A better online presence",cards:[["✦","Show what you do","Make your services easy to understand."],["◎","Build trust","Give visitors a reason to choose you."],["↗","Get enquiries","Make it easy to get in touch."]],colors:["#142b46","#2865a2","#d8e8f8","#f4f8fd"]}
+    ];
+
+    const $ = id => document.getElementById(id);
+    let selected = categories[0];
+    let device = "desktop";
+    const categoryRoot = $("categories");
+
+    function safeText(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
+    function businessName(){return $("business-name").value.trim() || "Your Business";}
+    function renderCategories(){
+      categoryRoot.innerHTML = "";
+      categories.forEach((item,index)=>{
+        const button=document.createElement("button");
+        button.type="button";button.className="category";button.setAttribute("aria-pressed",String(item.id===selected.id));
+        button.innerHTML='<span class="category-icon" aria-hidden="true">'+item.icon+'</span><span class="category-name">'+item.name+'</span>';
+        button.addEventListener("click",()=>{selected=item;renderCategories();renderPreview(true);});
+        categoryRoot.append(button);
+      });
+      $("category-count").textContent=String(categories.findIndex(x=>x.id===selected.id)+1).padStart(2,"0")+" / "+String(categories.length).padStart(2,"0");
+    }
+    function renderPreview(animate=false){
+      const name=businessName();
+      const [hero,accent,art,art2]=selected.colors;
+      const cards=selected.cards.map(([icon,title,desc])=>'<article class="demo-card"><div class="demo-card-art">'+icon+'</div><div class="demo-card-copy"><b>'+safeText(title)+'</b><span>'+safeText(desc)+'</span></div></article>').join("");
+      $("demo").innerHTML=
+        '<div class="demo-nav"><div class="demo-brand">'+safeText(name)+'</div><div class="demo-nav-links"><span>Home</span><span>About</span><span>Services</span><span>Contact</span></div><span class="demo-nav-cta">'+safeText(selected.action)+'</span></div>'+
+        '<section class="demo-hero"><div class="demo-hero-content"><div class="demo-eyebrow">'+safeText(selected.eyebrow)+'</div><h2 class="demo-title">'+safeText(selected.title)+'</h2><p class="demo-description">'+safeText(selected.desc)+'</p><span class="demo-action">'+safeText(selected.action)+' &nbsp; ↗</span></div></section>'+
+        '<section class="demo-section"><div class="demo-section-head"><h3>'+safeText(selected.section)+'</h3><span>DISCOVER MORE ↗</span></div><div class="demo-cards">'+cards+'</div></section>'+
+        '<footer class="demo-footer"><span>'+safeText(name)+'</span><span>Designed to make an impression.</span></footer>';
+      $("demo").style.setProperty("--demo-hero",hero);
+      $("demo").style.setProperty("--demo-accent",accent);
+      $("demo").style.setProperty("--demo-art",art);
+      $("demo").style.setProperty("--demo-art2",art2);
+      $("address").textContent=(name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"your-business")+".com";
+      $("preview-type").textContent=selected.name+" website concept";
+      const message="Hi MK Tech! I'd like to discuss a website for "+name+" ("+selected.name+"). Can you help me create something like this preview?";
+      $("whatsapp").href="https://wa.me/917041581169?text="+encodeURIComponent(message);
+      if(animate){$("demo").classList.remove("fade-in");void $("demo").offsetWidth;$("demo").classList.add("fade-in");}
+    }
+    function setDevice(next){
+      device=next;$("browser").classList.toggle("mobile",device==="mobile");
+      $("desktop-btn").setAttribute("aria-pressed",String(device==="desktop"));
+      $("mobile-btn").setAttribute("aria-pressed",String(device==="mobile"));
+    }
+    $("desktop-btn").addEventListener("click",()=>setDevice("desktop"));
+    $("mobile-btn").addEventListener("click",()=>setDevice("mobile"));
+    $("business-name").addEventListener("input",()=>renderPreview(false));
+    $("year").textContent=new Date().getFullYear();
+    renderCategories();renderPreview();setDevice("desktop");
+  </script>
 </body>
 </html>
