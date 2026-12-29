@@ -512,3 +512,6 @@
 @media (prefers-reduced-motion: reduce) {
   .parallax-hero, .parallax-view { animation: none !important; translate: none !important; }
 }
+
+/* Extend the hero grid beyond its viewport so the stronger drift never reveals an edge. */
+.hero-grid { inset-block: -160px; }
