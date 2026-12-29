@@ -32,8 +32,8 @@
  */
 
 @theme inline {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Sora", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --color-primary-glow: var(--primary-glow);
   --color-silver: var(--silver);
@@ -363,5 +363,67 @@
       animation-timeline: view();
       animation-range: entry 0% entry 40%;
     }
+  }
+}
+
+
+/* MK depth refinement: realistic elevation without milky/frosted surfaces. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+  }
+
+  a, button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Subtle dimensional lift for glass surfaces. */
+.glass-interactive {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  box-shadow:
+    var(--glass-shadow),
+    0 16px 38px -30px oklch(0 0 0 / 92%),
+    0 8px 24px -22px oklch(0.7 0.17 256 / 45%);
+}
+
+.hero-visual-wrap {
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+}
+
+.hero-diagram-float {
+  transform-style: preserve-3d;
+}
+
+.hero-diagram-float > .glass {
+  translate: 0 0 28px;
+}
+
+.hero-diagram-float > .liquid-blob {
+  transform: translateZ(12px);
+}
+
+.hero-visual-halo {
+  filter: blur(72px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation-range: entry 0% entry 52%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
