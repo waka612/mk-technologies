@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MK Tech: see your business online</title>
+<meta name="claude:search" content="An interactive website hero for MK Tech. A visitor types a business name and picks a business type, and a laptop and phone preview a website for it. A button opens WhatsApp with those details.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ff;--ink:#14163d;--card:#fff;--line:#c9cdf0;--hi:#3d35e8;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1030;--ink:#f1f2ff;--card:#1c1e4a;--line:#383b78;--hi:#8f89ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1030;--ink:#f1f2ff;--card:#1c1e4a;--line:#383b78;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 16px 40px;display:grid;gap:36px;align-items:center}
+@media(min-width:880px){main{grid-template-columns:5fr 7fr;min-height:100vh}}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+label{display:block;margin:22px 0 6px}
+input{width:100%;font-family:inherit;font-size:1.4rem;font-weight:800;padding:14px;border:2px solid var(--hi);border-radius:12px;background:var(--card);color:var(--ink)}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+button{font:inherit;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+a.cta{display:block;text-align:center;text-decoration:none;font-weight:800;background:#1fbf63;color:#06210f;padding:15px;border-radius:12px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.stage{position:relative;padding:0 0 34px}
+.laptop{width:92%;border:8px solid #111229;border-radius:14px 14px 0 0;aspect-ratio:16/10;overflow:hidden;box-shadow:0 30px 60px -20px #14163d88}
+.base{width:100%;height:14px;background:#9598bd;border-radius:0 0 18px 18px;margin-left:-4%;position:relative;left:4%}
+.phone{position:absolute;right:0;bottom:0;width:26%;aspect-ratio:9/18;border:6px solid #111229;border-radius:22px;overflow:hidden;box-shadow:0 20px 40px -10px #000a}
+.site{height:100%;display:flex;flex-direction:column;background:#fff;color:#1d1a17;container-type:inline-size;font-size:13px}
+.site>div{font-size:max(7px,2.6cqw)}
+.nav{display:flex;justify-content:space-between;gap:8px;padding:3cqw 4cqw;font-weight:800;white-space:nowrap;overflow:hidden}
+.nav span:last-child{font-weight:400;opacity:.6}
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4cqw;background:var(--c);color:#fff;position:relative;overflow:hidden}
+.hero i{position:absolute;right:-12cqw;top:-8cqw;font-style:normal;font-size:44cqw;opacity:.3;rotate:12deg}
+.hero b{font-size:8.5cqw;line-height:1.05;overflow-wrap:anywhere;position:relative}
+.hero em{font-style:normal;background:#fff;color:var(--c);font-weight:800;border-radius:99px;padding:1cqw 3cqw;margin-top:3cqw;align-self:start;position:relative}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;padding:3cqw}
+.cards div{background:#f1eeea;border-radius:2cqw;padding:2cqw;text-align:center}
+.cards s{display:block;text-decoration:none;font-size:7cqw}
+.phone .cards{grid-template-columns:1fr}
+.phone .hero b{font-size:14cqw}
+.phone .site>div{font-size:7cqw}
+.phone .cards s{display:inline;font-size:10cqw;margin-right:3cqw}
+.build .site>div{animation:drop .5s both}
+.build .site>div:nth-child(2){animation-delay:.15s}
+.build .site>div:nth-child(3){animation-delay:.3s}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) scale(.9)}}
+@media(prefers-reduced-motion:reduce){.build .site>div{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section>
+<p style="margin-bottom:18px"><a href="/" style="color:var(--hi)">Back to MK Tech</a></p>
+<h1>What’s your business called?</h1>
+<label for="name">Type it and watch your website appear</label>
+<input id="name" maxlength="30" placeholder="Patel Sweets" autocomplete="off">
+<div class="types" id="types" role="group" aria-label="Business type"></div>
+<a class="cta" id="cta" target="_blank" rel="noopener">Make this real on WhatsApp</a>
+</section>
+<div class="stage" id="stage" aria-hidden="true">
+<div class="laptop"></div><div class="base"></div><div class="phone"></div>
+</div>
+</main>
+<script>
+const T={
+'Sweet shop':['#c2410c','🍬','Fresh sweets, made daily','Order now',[['🍮','Mithai'],['🥨','Farsan'],['🎁','Gift boxes']]],
+'Restaurant':['#9f1239','🍛','Good food, warm welcome','See the menu',[['🥘','Thali'],['🫓','Tandoor'],['🥤','Drinks']]],
+'Hotel':['#155e75','🏨','Stay comfortably','Check rooms',[['🛏️','Rooms'],['🍳','Breakfast'],['📍','Location']]],
+'Salon':['#7e22ce','✂️','Look your best','Book a visit',[['💇','Haircuts'],['💆','Spa'],['💄','Makeup']]],
+'Shop':['#166534','🛍️','Everything you need, nearby','Browse products',[['✨','New'],['⭐','Popular'],['🏷️','Offers']]]};
+const $=id=>document.getElementById(id),input=$('name'),screens=[...document.querySelectorAll('.laptop,.phone')];
+let type='Sweet shop';
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+function render(animate){const name=input.value.trim()||'Patel Sweets',[c,icon,line,action,items]=T[type];
+ for(const s of screens){const site=el('div','site');site.style.setProperty('--c',c);
+  const nav=el('div','nav');nav.append(el('span','',name),el('span','','Contact'));
+  const hero=el('div','hero');hero.append(el('i','',icon),el('b','',name),el('span','',line),el('em','',action));
+  const cards=el('div','cards');for(const [i,n] of items){const d=el('div','',n);d.prepend(el('s','',i));cards.append(d)}
+  site.append(nav,hero,cards);s.replaceChildren(site)}
+ if(animate){const st=$('stage');st.classList.remove('build');void st.offsetWidth;st.classList.add('build')}
+ const msg=input.value.trim()? `Hi MK Tech, I want a website for ${input.value.trim()} (${type}).`:`Hi MK Tech, I want a website for my ${type.toLowerCase()}.`;
+ $('cta').href='https://wa.me/917041581169?text='+encodeURIComponent(msg)}
+for(const n in T){const b=el('button','',n);b.type='button';b.setAttribute('aria-pressed',n===type);
+ b.onclick=()=>{type=n;for(const o of $('types').children)o.setAttribute('aria-pressed',o===b);render(true)};$('types').append(b)}
+let timer;
+input.oninput=()=>{const first=input.value.length===1;render(first);clearTimeout(timer);timer=setTimeout(()=>render(true),700)};
+render(true);
+</script>
+</body>
+</html>
