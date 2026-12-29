@@ -79,7 +79,7 @@ function render(animate){const name=input.value.trim()||'Patel Sweets',[c,icon,l
   const cards=el('div','cards');for(const [i,n] of items){const d=el('div','',n);d.prepend(el('s','',i));cards.append(d)}
   site.append(nav,hero,cards);s.replaceChildren(site)}
  if(animate){const st=$('stage');st.classList.remove('build');void st.offsetWidth;st.classList.add('build')}
- const msg=input.value.trim()? `Hi MK Tech, I want a website for ${input.value.trim()} (${type}).`:`Hi MK Tech, I want a website for my ${type.toLowerCase()}.`;
+ const msg=input.value.trim()?`Hi MK Tech, I want a website for ${input.value.trim()} (${type}).`:`Hi MK Tech, I want a website for my ${type.toLowerCase()}.`;
  $('cta').href='https://wa.me/917041581169?text='+encodeURIComponent(msg)}
 for(const n in T){const b=el('button','',n);b.type='button';b.setAttribute('aria-pressed',n===type);
  b.onclick=()=>{type=n;for(const o of $('types').children)o.setAttribute('aria-pressed',o===b);render(true)};$('types').append(b)}
