@@ -466,49 +466,49 @@
   }
 }
 
-/* Scroll parallax: layers drift a few pixels at different speeds as the page scrolls.
-   Driven by the browser's scroll timeline (no scroll handlers); browsers without it,
-   and visitors who prefer reduced motion, simply get a still page. */
+/* Noticeable layered scroll parallax. Independent translate keeps existing transforms intact. */
+:root {
+  --parallax-back: 90px;
+  --parallax-mid: 54px;
+  --parallax-front: -68px;
+  --parallax-section: 110px;
+}
 @media (min-width: 640px) {
   :root {
-    --parallax-scale: 1;
+    --parallax-back: 150px;
+    --parallax-mid: 88px;
+    --parallax-front: -118px;
+    --parallax-section: 170px;
   }
 }
-.parallax-back {
-  --parallax-shift: calc(48px * var(--parallax-scale));
-}
-.parallax-mid {
-  --parallax-shift: calc(24px * var(--parallax-scale));
-}
-.parallax-front {
-  --parallax-shift: calc(-36px * var(--parallax-scale));
-}
+.parallax-back { --parallax-shift: var(--parallax-back); }
+.parallax-mid { --parallax-shift: var(--parallax-mid); }
+.parallax-front { --parallax-shift: var(--parallax-front); }
+.parallax-view { --parallax-shift: var(--parallax-section); }
+
 @keyframes parallax-drift {
-  to {
-    translate: 0 var(--parallax-shift, 0px);
-  }
+  to { translate: 0 var(--parallax-shift, 0px); }
 }
 @keyframes parallax-pass {
-  from {
-    translate: 0 calc(var(--parallax-shift, 0px) * -1);
-  }
-  to {
-    translate: 0 var(--parallax-shift, 0px);
-  }
+  from { translate: 0 calc(var(--parallax-shift, 0px) * -1); }
+  to { translate: 0 var(--parallax-shift, 0px); }
 }
+
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    /* Hero layers: move while the first screen scrolls away */
+  @supports (animation-timeline: scroll(root block)) and (animation-timeline: view()) {
     .parallax-hero {
       animation: parallax-drift linear both;
       animation-timeline: scroll(root block);
       animation-range: 0px 100vh;
     }
-    /* Layers further down: move while they cross the screen */
     .parallax-view {
       animation: parallax-pass linear both;
       animation-timeline: view();
       animation-range: cover 0% cover 100%;
     }
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-hero, .parallax-view { animation: none !important; translate: none !important; }
 }
