@@ -17,7 +17,7 @@ export function Footer() {
         <div className="grid gap-7 border-b border-border pb-9 sm:gap-8 sm:pb-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
           <div className="min-w-0">
             <p className="eyebrow">LET'S TALK</p>
-            <p className="mt-4 max-w-3xl font-display text-[clamp(2.2rem,7vw,5.8rem)] leading-[0.98] font-semibold tracking-tight text-balance text-silver">
+            <p className="mt-4 max-w-3xl font-display text-[clamp(2.2rem,7vw,5.8rem)] leading-[0.98] font-semibold tracking-tight text-balance text-chrome">
               {brand.footerLine}
             </p>
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">

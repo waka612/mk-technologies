@@ -19,13 +19,13 @@ export function Section({ id, eyebrow, title, description, children, className }
       aria-labelledby={headingId}
       className={cn("relative isolate scroll-mt-24 px-4 py-20 sm:px-6 sm:py-28", className)}
     >
-      <div aria-hidden className="section-ambient pointer-events-none absolute inset-0 -z-10" />
+      <div aria-hidden className="section-ambient parallax-view parallax-back pointer-events-none absolute inset-0 -z-10" />
       <div className="mx-auto max-w-6xl">
         <header className="reveal max-w-2xl">
           <p className="eyebrow">{eyebrow}</p>
           <h2
             id={headingId}
-            className="mt-4 font-display text-3xl leading-tight font-semibold tracking-tight text-balance text-silver sm:text-4xl lg:text-5xl"
+            className="mt-4 font-display text-3xl leading-tight font-semibold tracking-tight text-balance text-chrome sm:text-4xl lg:text-5xl"
           >
             {title}
           </h2>

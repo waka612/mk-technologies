@@ -14,17 +14,22 @@ export function Hero() {
       className="hero-stage relative isolate overflow-hidden px-4 pt-32 pb-20 sm:px-6 sm:pt-40 sm:pb-28"
     >
       <div aria-hidden className="hero-backdrop absolute inset-0 -z-20" />
-      <div aria-hidden className="hero-grid absolute inset-0 -z-10" />
-      <div aria-hidden className="hero-aurora hero-aurora-main -top-32 right-[-8%] h-[38rem] w-[38rem] -z-10" />
-      <div aria-hidden className="hero-aurora hero-aurora-alt top-[30%] left-[-20%] h-[32rem] w-[32rem] -z-10" />
-      <div aria-hidden className="hero-orbit hero-orbit-one -z-10" />
-      <div aria-hidden className="hero-orbit hero-orbit-two -z-10" />
+      {/* Scroll parallax: grid (back), light and orbits (mid), particles (front) */}
+      <div aria-hidden className="hero-grid parallax-hero parallax-back absolute inset-0 -z-10" />
+      <div aria-hidden className="parallax-hero parallax-mid pointer-events-none absolute inset-0 -z-10">
+        <div className="hero-aurora hero-aurora-main -top-32 right-[-8%] h-[38rem] w-[38rem]" />
+        <div className="hero-aurora hero-aurora-alt top-[30%] left-[-20%] h-[32rem] w-[32rem]" />
+        <div className="hero-orbit hero-orbit-one" />
+        <div className="hero-orbit hero-orbit-two" />
+      </div>
       <div aria-hidden className="hero-scanline -z-10" />
-      <span aria-hidden className="ambient-particle left-[9%] top-[24%]" />
-      <span aria-hidden className="ambient-particle left-[42%] top-[16%] [animation-delay:1.8s]" />
-      <span aria-hidden className="ambient-particle right-[12%] top-[32%] [animation-delay:3.2s]" />
-      <span aria-hidden className="ambient-particle right-[36%] bottom-[14%] [animation-delay:2.4s]" />
-      <span aria-hidden className="ambient-particle left-[24%] bottom-[20%] [animation-delay:4s]" />
+      <div aria-hidden className="parallax-hero parallax-front pointer-events-none absolute inset-0">
+        <span className="ambient-particle left-[9%] top-[24%]" />
+        <span className="ambient-particle left-[42%] top-[16%] [animation-delay:1.8s]" />
+        <span className="ambient-particle right-[12%] top-[32%] [animation-delay:3.2s]" />
+        <span className="ambient-particle right-[36%] bottom-[14%] [animation-delay:2.4s]" />
+        <span className="ambient-particle left-[24%] bottom-[20%] [animation-delay:4s]" />
+      </div>
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:min-h-[590px] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-8">
         <div className="relative z-10 min-w-0">
@@ -36,7 +41,7 @@ export function Hero() {
           <p className="eyebrow rise mt-8">{brand.eyebrow}</p>
           <h1
             id="hero-heading"
-            className="rise rise-1 mt-5 max-w-3xl font-display text-[2.8rem] leading-[1.02] font-semibold tracking-[-0.055em] text-balance text-silver sm:text-6xl xl:text-[4.65rem]"
+            className="rise rise-1 mt-5 max-w-3xl font-display text-[2.8rem] leading-[1.02] font-semibold tracking-[-0.055em] text-balance text-chrome sm:text-6xl xl:text-[4.65rem]"
           >
             {brand.headline}
           </h1>

@@ -14,7 +14,7 @@ export function Work() {
             <div aria-hidden className="work-backdrop absolute inset-0" />
             <div className="relative min-w-0">
               <p className="font-mono text-xs tracking-[0.3em] text-primary-glow">CLIENT PROJECT</p>
-              <h3 className="mt-4 font-display text-4xl leading-none font-semibold tracking-tight text-silver sm:text-6xl">
+              <h3 className="mt-4 font-display text-4xl leading-none font-semibold tracking-tight text-chrome sm:text-6xl">
                 {selectedWork.name}
               </h3>
               <p className="mt-4 truncate font-mono text-sm text-muted-foreground">
