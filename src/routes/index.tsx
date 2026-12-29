@@ -86,6 +86,10 @@ function ParallaxFallback() {
 
     const update = () => {
       frame = 0;
+      if (reducedMotion.matches) {
+        layers.forEach((element) => element.style.removeProperty("translate"));
+        return;
+      }
       const viewport = window.innerHeight || 1;
       for (const element of layers) {
         const shift = getShift(element);
